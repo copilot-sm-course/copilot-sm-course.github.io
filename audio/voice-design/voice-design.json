@@ -1,0 +1,88 @@
+{
+  "runs": [
+    {
+      "timestamp": "2026-04-28T08:32:01.674Z",
+      "promptKey": "warm-coach",
+      "description": "A warm, professional Indian-English voice, mid-40s, like an experienced agile coach welcoming someone to a course. Conversational and encouraging, with a subtle smile in the voice. Slight Mumbai/Delhi accent. Measured pace with light moments of warmth and gentle humor. Sounds like a senior practitioner who has seen a lot and shares wisdom approachably.",
+      "previews": [
+        {
+          "number": 1,
+          "file": "warm-coach-preview-1.mp3",
+          "generated_voice_id": "nL4Cdn04ltnknSIZWHrv",
+          "duration_secs": 30.956958333333333,
+          "language": null
+        },
+        {
+          "number": 2,
+          "file": "warm-coach-preview-2.mp3",
+          "generated_voice_id": "thfSOY8h5GMPibbxH75j",
+          "duration_secs": 29.807583333333334,
+          "language": null
+        },
+        {
+          "number": 3,
+          "file": "warm-coach-preview-3.mp3",
+          "generated_voice_id": "lrGBvauCU9aGHdj6xp1Z",
+          "duration_secs": 31.845125,
+          "language": null
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-04-28T08:32:24.634Z",
+      "promptKey": "energetic",
+      "description": "An energetic Indian-English speaker, late-30s, motivational coach style, slightly upbeat. Clear articulation, modern and urban. Sounds like a confident TEDx speaker who loves teaching.",
+      "previews": [
+        {
+          "number": 1,
+          "file": "energetic-preview-1.mp3",
+          "generated_voice_id": "b7EWZ3NLjVXDxwo3UQ2F",
+          "duration_secs": 30.69575,
+          "language": null
+        },
+        {
+          "number": 2,
+          "file": "energetic-preview-2.mp3",
+          "generated_voice_id": "SYRMApHL41cMybXWxGks",
+          "duration_secs": 28.187958333333334,
+          "language": null
+        },
+        {
+          "number": 3,
+          "file": "energetic-preview-3.mp3",
+          "generated_voice_id": "FvUjAq5PHaQgcwCo6fhi",
+          "duration_secs": 28.187958333333334,
+          "language": null
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-04-28T08:32:37.158Z",
+      "promptKey": "thoughtful",
+      "description": "A calm, thoughtful Indian-English voice, mid-40s, narrator quality. Articulate, slightly philosophical, like an audiobook narrator for a leadership book. Warm but measured, with depth and gravitas.",
+      "previews": [
+        {
+          "number": 1,
+          "file": "thoughtful-preview-1.mp3",
+          "generated_voice_id": "bdv1zttzTBT79wnR1S7L",
+          "duration_secs": 32.86391666666667,
+          "language": null
+        },
+        {
+          "number": 2,
+          "file": "thoughtful-preview-2.mp3",
+          "generated_voice_id": "wghs0pFMcl7FJuYtxGTP",
+          "duration_secs": 26.777375,
+          "language": null
+        },
+        {
+          "number": 3,
+          "file": "thoughtful-preview-3.mp3",
+          "generated_voice_id": "34mjCR4Jyt3q12BOXn7m",
+          "duration_secs": 28.266333333333332,
+          "language": null
+        }
+      ]
+    }
+  ]
+}

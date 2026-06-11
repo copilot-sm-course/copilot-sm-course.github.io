@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6.2: AI as Coaching Partner &amp; Practice Simulator - Copilot SM Course</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700;900&display=swap');
+
+:root {
+  --white: #ffffff;
+  --cream: #F0F0F0;
+  --cream-dark: #E5E5E5;
+  --cream-darker: #D0D0D0;
+  --warm-gray: #999999;
+  --warm-gray-dark: #666666;
+  --border: #000000;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #555555;
+  --accent-lime: #CCFF00;
+  --primary-olive: #4A554A;
+  --header-h: 60px;
+  --level-accent: #4A554A;
+  --level-accent-light: #E0E5E0;
+  --level-accent-dark: #2A352A;
+  --bg-primary: #ffffff;
+  --bg-secondary: #F0F0F0;
+  --bg-code: #0A0A0A;
+  --text-code: #CCFF00;
+  --border-color: #000000;
+  --grid-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="dark"] {
+  --white: #0A0A0A;
+  --cream: #141414;
+  --cream-dark: #1E1E1E;
+  --cream-darker: #0F0F0F;
+  --warm-gray: #3A3A3A;
+  --warm-gray-dark: #888888;
+  --border: #CCFF00;
+  --text-primary: #F0F0F0;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-code: #000000;
+  --text-code: #CCFF00;
+  --border-color: #CCFF00;
+  --grid-color: rgba(204,255,0,0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: var(--white);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', 'Impact', sans-serif; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ─── Reading Progress Bar ─── */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 6px; z-index: 200;
+  background: var(--accent-lime);
+  width: 0%;
+}
+
+/* ─── Header ─── */
+.site-header {
+  position: sticky; top: 6px; z-index: 100;
+  height: var(--header-h); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 4px solid var(--border);
+}
+.header-inner {
+  width: 100%; max-width: 1100px; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-brand {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+  font-weight: 400; color: var(--text-primary); text-decoration: none;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.header-right { display: flex; align-items: center; gap: 8px; }
+.header-home {
+  font-size: 0.8rem; color: var(--text-primary); text-decoration: none;
+  padding: 6px 14px; border: 2px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+}
+.header-home:hover { background: var(--text-primary); color: var(--white); }
+
+/* Dark Mode Toggle */
+.dark-toggle {
+  background: none; border: 2px solid var(--border);
+  padding: 5px 10px; cursor: pointer; font-size: 1rem;
+  color: var(--text-primary);
+}
+.dark-toggle:hover { background: var(--text-primary); color: var(--white); }
+
+/* Mobile Menu Toggle */
+.mobile-menu-btn {
+  display: none; background: none; border: 2px solid var(--border);
+  padding: 6px 10px; cursor: pointer;
+  font-size: 1.2rem; color: var(--text-primary);
+}
+
+/* ─── Mobile Nav Drawer ─── */
+.mobile-drawer-overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); z-index: 300;
+}
+.mobile-drawer-overlay.open { display: block; }
+.mobile-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  background: var(--white); z-index: 301; overflow-y: auto;
+  transform: translateX(100%); transition: transform 0.2s ease;
+  padding: 20px; border-left: 4px solid var(--border);
+}
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-close {
+  background: none; border: 2px solid var(--border); font-size: 0.85rem; cursor: pointer;
+  color: var(--text-primary); float: right; padding: 4px 10px;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.mobile-drawer-close:hover { background: var(--text-primary); color: var(--white); }
+.mobile-drawer h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em; margin: 16px 0 6px;
+  color: var(--text-muted);
+}
+.mobile-drawer a {
+  display: block; padding: 6px 8px; text-decoration: none;
+  color: var(--text-primary); font-size: 0.9rem; font-weight: 600;
+}
+.mobile-drawer a:hover { background: var(--text-primary); color: var(--white); }
+.mobile-drawer .level-color-dot {
+  display: inline-block; width: 8px; height: 8px;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ─── Layout ─── */
+.page-wrapper { display: flex; max-width: 1100px; margin: 0 auto; }
+.page-container {
+  max-width: 860px; flex: 1; min-width: 0;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 35px) 24px 80px;
+}
+
+/* ─── TOC Sidebar ─── */
+.toc-sidebar {
+  position: sticky; top: calc(var(--header-h) + 35px);
+  width: 220px; max-height: calc(100vh - var(--header-h) - 60px);
+  overflow-y: auto; padding: 0 16px 0 0; flex-shrink: 0;
+  align-self: flex-start; margin-top: calc(var(--header-h) + 35px);
+}
+.toc-sidebar h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.toc-sidebar a {
+  display: block; padding: 3px 0 3px 10px; text-decoration: none;
+  font-size: 0.8rem; color: var(--text-muted);
+  border-left: 3px solid transparent;
+  line-height: 1.4; font-weight: 600;
+}
+.toc-sidebar a:hover { color: var(--text-primary); background: var(--accent-lime); }
+.toc-sidebar a.active {
+  color: var(--text-primary); border-left-color: var(--accent-lime);
+  font-weight: 700; background: var(--cream);
+}
+.toc-sidebar a.toc-h3 { padding-left: 20px; font-size: 0.75rem; }
+
+/* Mobile TOC */
+.toc-mobile {
+  display: none; margin-bottom: 20px; background: var(--cream);
+  border: 2px solid var(--border); padding: 12px 16px;
+}
+.toc-mobile summary {
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; color: var(--text-primary); text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-mobile a {
+  display: block; padding: 4px 0; text-decoration: none;
+  font-size: 0.82rem; color: var(--text-muted); font-weight: 600;
+}
+.toc-mobile a:hover { color: var(--text-primary); }
+
+/* ─── Index Page ─── */
+.hero {
+  text-align: left; padding-bottom: 40px;
+  border-bottom: 4px solid var(--border); margin-bottom: 40px;
+}
+.hero h1 {
+  font-size: 4rem; letter-spacing: 0.02em; line-height: 0.95; margin-bottom: 16px;
+}
+.hero .subtitle {
+  font-size: 1.1rem; color: var(--text-secondary);
+  max-width: none; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-left: 4px solid var(--primary-olive); padding-left: 16px;
+}
+.hero .meta {
+  font-size: 0.85rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  margin-top: 16px;
+}
+.hero .meta span { margin: 0 6px; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 40px;
+}
+.stat-card {
+  background: var(--white); border: 4px solid var(--border);
+  padding: 18px 14px; text-align: center;
+}
+.stat-card .number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem; font-weight: 400;
+  color: var(--text-primary); line-height: 1;
+}
+.stat-card .label {
+  font-size: 0.7rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+  font-weight: 700;
+}
+.stat-card.progress-card .number { font-size: 1.8rem; }
+
+.level-section { margin-bottom: 32px; }
+.level-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 3px solid var(--border);
+}
+.level-badge {
+  color: var(--white); font-size: 0.7rem; font-weight: 900;
+  padding: 4px 10px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.level-header h3 {
+  font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0;
+  letter-spacing: 0.04em;
+}
+.level-header .level-desc {
+  color: var(--text-muted); font-size: 0.88rem; font-weight: 600;
+}
+
+.module-list { list-style: none; display: grid; gap: 6px; }
+.module-card {
+  display: flex; align-items: center;
+  background: var(--white); border: 2px solid var(--border);
+  padding: 12px 18px;
+  text-decoration: none; color: inherit;
+}
+.module-card:hover {
+  background: var(--text-primary); color: var(--white);
+}
+.module-card:hover .module-id { color: var(--accent-lime); }
+.module-card:hover .module-info .duration { color: var(--accent-lime); }
+.module-card:active { transform: translateY(1px); }
+.module-id {
+  font-weight: 700; color: var(--level-accent);
+  min-width: 2.8rem; font-size: 0.95rem;
+}
+.module-info { flex: 1; }
+.module-info .title { font-weight: 700; font-size: 0.95rem; }
+.module-info .duration { font-size: 0.78rem; color: var(--text-muted); }
+.module-arrow { color: var(--warm-gray); font-size: 1.2rem; margin-left: 8px; }
+.module-card:hover .module-arrow { color: var(--accent-lime); }
+.module-complete-badge {
+  color: #16a34a; font-size: 1.1rem; margin-left: 8px;
+}
+
+/* ─── Resource Section on Index ─── */
+.resources-section {
+  margin-top: 40px; padding-top: 32px;
+  border-top: 4px solid var(--border);
+}
+.resources-section > h3 {
+  font-size: 1.6rem; color: var(--text-primary); margin-bottom: 16px;
+}
+.resource-section-group { margin-bottom: 28px; }
+.resource-section-group > h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem;
+  font-weight: 400; color: var(--text-primary); margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.resource-category { margin-bottom: 16px; }
+.resource-category h5 {
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem;
+  font-weight: 700; color: var(--text-muted);
+  margin-bottom: 6px; padding-left: 2px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px;
+}
+.resource-link {
+  display: block; background: var(--white);
+  border: 2px solid var(--border);
+  padding: 8px 14px; text-decoration: none;
+  color: var(--text-primary); font-size: 0.88rem; font-weight: 600;
+}
+.resource-link:hover {
+  background: var(--text-primary); color: var(--white);
+}
+
+/* ─── Module Pages ─── */
+.module-header {
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 4px solid var(--border);
+}
+.module-header .breadcrumb {
+  font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+}
+.module-header .breadcrumb a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent-lime);
+}
+.module-header .breadcrumb a:hover { background: var(--accent-lime); }
+
+.module-meta {
+  display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+}
+.meta-tag {
+  font-size: 0.75rem; padding: 3px 10px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.meta-tag.duration { background: var(--level-accent-light); color: var(--level-accent-dark); border: 2px solid var(--level-accent); }
+.meta-tag.level { background: var(--cream); color: var(--text-muted); border: 2px solid var(--border); }
+
+.objectives-list {
+  margin-top: 12px; padding: 12px 16px;
+  background: var(--cream); border: 2px solid var(--border);
+  border-left: 5px solid var(--level-accent);
+}
+.objectives-list h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.objectives-list ul { padding-left: 1.2rem; margin: 0; }
+.objectives-list li {
+  font-size: 0.88rem; color: var(--text-secondary);
+  margin: 2px 0; font-weight: 600;
+}
+
+/* ─── Markdown Content ─── */
+.content { background: var(--white); padding: 0; }
+
+.content h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; font-weight: 400;
+  color: var(--text-primary); margin: 2rem 0 1rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.content h1:first-child { margin-top: 0; }
+
+.content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; font-weight: 400;
+  color: var(--text-primary); margin: 2.5rem 0 0.75rem;
+  padding-bottom: 6px; border-bottom: 3px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem; font-weight: 400;
+  color: var(--text-primary); margin: 1.5rem 0 0.5rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text-primary); margin: 1.2rem 0 0.4rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content p { margin: 0.75rem 0; color: var(--text-secondary); }
+
+.content ul, .content ol { margin: 0.75rem 0; padding-left: 1.5rem; }
+.content li { margin: 0.3rem 0; color: var(--text-secondary); }
+.content li p { margin: 0.25rem 0; }
+
+.content strong { color: var(--text-primary); }
+
+.content a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent-lime);
+}
+.content a:hover { background: var(--accent-lime); }
+
+/* Blockquote / Callout base */
+.content blockquote {
+  border-left: 5px solid var(--level-accent);
+  background: var(--cream); padding: 12px 18px;
+  margin: 1rem 0;
+}
+.content blockquote p { color: var(--text-secondary); margin: 0.25rem 0; }
+
+/* Callout variants */
+.callout { padding: 14px 18px; margin: 1rem 0; border-left: 5px solid; }
+.callout p { margin: 0.25rem 0; }
+.callout-icon { font-size: 1.1rem; margin-right: 6px; }
+
+.callout-tip { background: #f0fdf4; border-left-color: #16a34a; }
+.callout-tip p { color: #15803d; }
+[data-theme="dark"] .callout-tip { background: #0f2918; }
+
+.callout-warning { background: #fefce8; border-left-color: #ca8a04; }
+.callout-warning p { color: #854d0e; }
+[data-theme="dark"] .callout-warning { background: #2a2008; }
+
+.callout-reference { background: #eff6ff; border-left-color: #2563eb; }
+.callout-reference p { color: #1e40af; }
+[data-theme="dark"] .callout-reference { background: #0a1628; }
+
+.callout-try { background: #faf5ff; border-left-color: #9333ea; }
+.callout-try p { color: #6b21a8; }
+[data-theme="dark"] .callout-try { background: #1a0a28; }
+
+/* Dark mode exercise card readability fix (ISS-017) */
+[data-theme="dark"] .exercise-card { background: #1a1a1a; }
+[data-theme="dark"] .exercise-card .exercise-badge { background: #CCFF00; color: #000; }
+
+/* Code blocks with copy button */
+.content code {
+  background: var(--cream-dark); color: var(--text-primary);
+  padding: 2px 6px; border: 1px solid var(--border);
+  font-size: 0.87em; font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+.code-block-wrapper {
+  position: relative; margin: 1rem 0;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3);
+  color: #94a3b8; padding: 4px 10px;
+  font-size: 0.75rem; cursor: pointer; opacity: 0;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.code-block-wrapper:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--accent-lime); color: #000; border-color: var(--accent-lime); }
+.copy-btn.copied { color: var(--accent-lime); border-color: var(--accent-lime); }
+
+.content pre {
+  background: var(--bg-code); color: var(--text-code);
+  padding: 18px 20px; border: 2px solid var(--border);
+  overflow-x: auto; margin: 0;
+  font-size: 0.87rem; line-height: 1.55;
+}
+.content pre code {
+  background: none; color: inherit; padding: 0; font-size: inherit; border: none;
+}
+
+/* ─── Audio Players ─────────────────────────────────────────────────────── */
+.audio-player {
+  display: flex; flex-direction: row; gap: 0.85rem; align-items: center;
+  border: 1.5px solid var(--border); padding: 0.75rem 1rem;
+  margin: 1.25rem 0; font-family: 'Courier New', monospace;
+  background: var(--bg-secondary);
+}
+.audio-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--level-accent); overflow: hidden;
+}
+.audio-avatar img { width: 100%; height: 100%; display: block; }
+.audio-body { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; min-width: 0; }
+.audio-primer { border-color: var(--level-accent); }
+.audio-reflection { border-color: #7a6a5a; }
+.audio-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--level-accent); text-transform: uppercase;
+}
+.audio-reflection .audio-label { color: #9a8a7a; }
+.audio-controls { display: flex; align-items: center; gap: 0.75rem; }
+.audio-controls { display: flex; align-items: center; gap: 0.6rem; }
+.audio-play-btn {
+  background: var(--level-accent); color: #fff; border: none;
+  width: 1.85rem; height: 1.85rem; font-size: 0.8rem;
+  cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.audio-reflection .audio-play-btn { background: #7a6a5a; }
+.audio-play-btn:hover { opacity: 0.85; }
+.audio-progress-bar {
+  flex: 1; height: 3px; background: var(--border); cursor: pointer; position: relative;
+}
+.audio-progress-fill { height: 100%; width: 0%; background: var(--level-accent); transition: width 0.25s linear; }
+.audio-reflection .audio-progress-fill { background: #9a8a7a; }
+.audio-time { font-size: 0.7rem; color: var(--text-secondary); min-width: 2.8rem; text-align: right; }
+.audio-desc { font-size: 0.68rem; color: var(--text-secondary); letter-spacing: 0.04em; }
+
+/* Tables */
+.content table {
+  width: 100%; border-collapse: collapse;
+  margin: 1rem 0; font-size: 0.9rem;
+}
+.content th {
+  background: var(--cream); color: var(--text-primary);
+  font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+  text-align: left;
+  padding: 8px 12px; border-bottom: 3px solid var(--border);
+  font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.content td {
+  padding: 8px 12px; border-bottom: 2px solid var(--cream-darker);
+  color: var(--text-secondary);
+}
+.content tr:hover td { background: var(--accent-lime); color: var(--text-primary); }
+
+.content hr { border: none; border-top: 3px solid var(--border); margin: 2rem 0; }
+.content img { max-width: 100%; border: 2px solid var(--border); margin: 1rem 0; }
+
+/* Exercise Cards */
+.exercise-card {
+  background: var(--cream); border: 4px solid var(--border);
+  border-left: 5px solid var(--level-accent);
+  padding: 20px 24px; margin: 1.5rem 0;
+}
+.exercise-card .exercise-badge {
+  display: inline-block; background: var(--text-primary); color: var(--accent-lime);
+  font-size: 0.7rem; font-weight: 900; padding: 3px 10px;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* Collapsible sections */
+.content details {
+  margin: 0.75rem 0; border: 2px solid var(--border);
+}
+.content details summary {
+  padding: 10px 16px; cursor: pointer; font-weight: 700;
+  background: var(--cream); color: var(--text-primary);
+  font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.02em;
+}
+.content details summary:hover { background: var(--text-primary); color: var(--white); }
+.content details[open] summary { border-bottom: 2px solid var(--border); }
+.content details > :not(summary) { padding: 0 16px; }
+.content details > p { padding: 8px 16px; }
+
+/* ─── Mark Complete Button ─── */
+.mark-complete-section {
+  text-align: center; margin: 32px 0 16px;
+  padding: 20px; background: var(--cream); border: 2px solid var(--border);
+}
+.mark-complete-btn {
+  background: var(--text-primary); color: var(--white);
+  border: 2px solid var(--text-primary); padding: 12px 28px;
+  font-size: 0.85rem; font-weight: 900; cursor: pointer;
+  font-family: 'Source Sans 3', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.mark-complete-btn:hover { background: var(--accent-lime); color: var(--text-primary); border-color: var(--text-primary); }
+.mark-complete-btn:active { transform: translateY(1px); }
+.mark-complete-btn.completed {
+  background: #16a34a; border-color: #16a34a; color: white; cursor: default;
+}
+
+/* ─── Navigation Footer ─── */
+.nav-footer {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 32px;
+  padding-top: 20px; border-top: 4px solid var(--border);
+  gap: 12px;
+}
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px;
+  text-decoration: none; font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.nav-btn.prev {
+  color: var(--text-primary); background: var(--white);
+  border: 2px solid var(--border);
+}
+.nav-btn.prev:hover { background: var(--text-primary); color: var(--white); }
+.nav-btn.next {
+  color: var(--text-primary); background: var(--accent-lime);
+  border: 2px solid var(--text-primary); margin-left: auto;
+}
+.nav-btn.next:hover { background: var(--text-primary); color: var(--accent-lime); }
+.nav-btn.home {
+  color: var(--text-primary); background: var(--white);
+  border: 2px solid var(--border);
+}
+.nav-btn.home:hover { background: var(--text-primary); color: var(--white); }
+.nav-btn:active { transform: translateY(1px); }
+
+.keyboard-hint {
+  text-align: center; margin-top: 12px;
+  font-size: 0.75rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
+}
+
+/* ─── Footer ─── */
+.site-footer {
+  text-align: center; padding: 28px 24px;
+  color: var(--warm-gray); font-size: 0.78rem;
+  border-top: 4px solid var(--level-accent); margin-top: 48px;
+  background: var(--text-primary);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* ─── Landing Page ─── */
+.landing-hero {
+  padding: 60px 0 40px;
+  border-bottom: 4px solid var(--border);
+  margin-bottom: 0;
+}
+.landing-hero .system-tag {
+  display: inline-block; background: var(--accent-lime); color: #000;
+  padding: 4px 14px; font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.2em;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.landing-hero h1 {
+  font-size: 5rem; line-height: 0.9; margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+.landing-hero .tagline {
+  font-size: 1.15rem; color: var(--text-secondary);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  border-left: 4px solid var(--primary-olive); padding-left: 16px;
+  max-width: 600px; line-height: 1.5;
+}
+
+.landing-status-bar {
+  background: var(--text-primary); color: var(--white);
+  padding: 24px; margin-bottom: 0;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 20px;
+  border-bottom: 4px solid var(--primary-olive);
+}
+.landing-status-bar .status-group {
+  display: flex; align-items: center; gap: 24px;
+}
+.landing-status-bar .status-item {
+  display: flex; flex-direction: column;
+}
+.landing-status-bar .status-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--accent-lime); font-weight: 900;
+  text-transform: uppercase;
+}
+.landing-status-bar .status-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.04em;
+}
+.landing-status-bar .divider {
+  width: 1px; height: 40px; background: #333;
+}
+.landing-cta-btn {
+  display: inline-block; padding: 14px 32px;
+  background: var(--accent-lime); color: #000;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.85rem; font-weight: 900;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; border: 2px solid var(--accent-lime);
+}
+.landing-cta-btn:hover {
+  background: #fff; color: #000; border-color: #fff;
+}
+.landing-cta-btn:active { transform: translateY(1px); }
+
+.landing-section {
+  padding: 48px 0; border-bottom: 4px solid var(--border);
+}
+.landing-section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 3px solid var(--border); padding-bottom: 12px;
+  margin-bottom: 32px;
+}
+.landing-section-header h2 {
+  font-size: 2.4rem; border: none; padding: 0; margin: 0;
+}
+.landing-section-header .version-tag {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+.landing-outcomes {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.landing-outcome {
+  background: var(--white); border: 2px solid var(--border);
+  padding: 24px;
+}
+.landing-outcome .outcome-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem; color: var(--cream-darker);
+  line-height: 1; margin-bottom: 8px;
+  opacity: 0.4;
+}
+.landing-outcome h3 {
+  font-size: 1.1rem; margin-bottom: 8px;
+  border: none; letter-spacing: 0.04em;
+}
+.landing-outcome p {
+  font-size: 0.88rem; color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.landing-levels {
+  display: grid; gap: 12px;
+}
+.landing-level {
+  display: flex; align-items: stretch;
+  border: 2px solid var(--border); background: var(--white);
+  overflow: hidden;
+}
+.landing-level .level-num {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 80px; padding: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; color: #fff; letter-spacing: 0.04em;
+}
+.landing-level .level-body {
+  flex: 1; padding: 20px 24px;
+  border-left: 4px solid var(--border);
+}
+.landing-level .level-body h3 {
+  font-size: 1.1rem; margin: 0 0 4px; border: none;
+}
+.landing-level .level-body p {
+  font-size: 0.85rem; color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+.landing-level .level-body .module-count {
+  font-size: 0.72rem; color: var(--text-muted);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.landing-audience {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.landing-audience-card {
+  border: 2px solid var(--border); padding: 24px;
+  background: var(--white);
+}
+.landing-audience-card h3 {
+  font-size: 1rem; margin-bottom: 12px; border: none;
+}
+.landing-audience-card ul {
+  list-style: none; padding: 0;
+}
+.landing-audience-card li {
+  padding: 4px 0; font-size: 0.88rem;
+  color: var(--text-secondary); font-weight: 600;
+  border-bottom: 1px solid var(--cream-darker);
+}
+.landing-audience-card li:last-child { border-bottom: none; }
+.landing-audience-card li::before {
+  content: '//'; margin-right: 8px;
+  color: var(--accent-lime); font-weight: 900;
+}
+
+.landing-bottom-cta {
+  padding: 48px 0; text-align: center;
+  border-bottom: 4px solid var(--border);
+}
+.landing-bottom-cta h2 {
+  font-size: 3rem; margin-bottom: 16px;
+  border: none; padding: 0;
+}
+.landing-bottom-cta p {
+  color: var(--text-secondary); font-size: 1rem;
+  font-weight: 600; margin-bottom: 28px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .landing-hero h1 { font-size: 2.8rem; }
+  .landing-status-bar { flex-direction: column; align-items: flex-start; }
+  .landing-status-bar .divider { width: 100%; height: 1px; }
+  .landing-audience { grid-template-columns: 1fr; }
+  .landing-section-header h2 { font-size: 1.8rem; }
+  .landing-outcomes { grid-template-columns: 1fr; }
+  .landing-level .level-num { min-width: 60px; font-size: 1.5rem; }
+}
+
+/* ─── Print ─── */
+@media print {
+  .site-header, .nav-footer, .site-footer, .toc-sidebar, .toc-mobile,
+  .copy-btn, .reading-progress, .mark-complete-section, .keyboard-hint,
+  .dark-toggle, .mobile-menu-btn, .mobile-drawer-overlay { display: none !important; }
+  .content { padding: 0; }
+  .page-container { max-width: 100%; padding: 0; }
+  .page-wrapper { display: block; }
+  body { font-size: 12pt; background-image: none; }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .toc-sidebar { display: none; }
+  .toc-mobile { display: block; }
+}
+
+@media (max-width: 768px) {
+  .page-container { padding: calc(var(--header-h) + 20px) 16px 60px; }
+  .hero h1 { font-size: 2.4rem; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .header-inner { padding: 0 16px; }
+  .nav-footer { flex-wrap: wrap; }
+  .mobile-menu-btn { display: block; }
+}
+</style>
+  <style>:root{--level-accent:#007C8A;--level-accent-light:#B0E8F0;--level-accent-dark:#005060;}</style>
+</head>
+<body>
+  <div class="reading-progress"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-brand">COPILOT_SM_COURSE</a>
+      <div class="header-right">
+        <a href="course.html" class="header-home">COURSE_HOME</a>
+        <button class="dark-toggle" aria-label="Toggle dark mode">&#9790;</button>
+        <button class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-drawer-overlay"></div>
+  <div class="mobile-drawer"><button class="mobile-drawer-close">[CLOSE]</button>
+<h4 style="margin-top:0">Course Modules</h4><h4><span class="level-color-dot" style="background:#2D6B5E"></span>Level 1: Foundation</h4><a href="module-1.1.html">1.1 Welcome to Microsoft Copilot</a><a href="module-1.2.html">1.2 Setting Up Your Workspace</a><a href="module-1.3.html">1.3 Your First Scrum Master Tasks</a><a href="module-1.4.html">1.4 Researcher &amp; Analyst Agents</a><a href="module-1.5.html">1.5 Persona Prompting</a><a href="module-1.6.html">1.6 Building Context with Memory</a><a href="module-1.7.html">1.7 Copilot Across M365 Apps</a><a href="module-1.8.html">1.8 Copilot in Microsoft Teams</a><a href="module-1.9.html">1.9 Copilot in Outlook</a><a href="module-1.10.html">1.10 SharePoint &amp; Collaboration</a><h4><span class="level-color-dot" style="background:#1E3A6E"></span>Level 2: Advanced SM Workflows</h4><a href="module-2.1.html">2.1 Facilitating Ceremonies with Copilot</a><a href="module-2.2.html">2.2 Impediment Management &amp; Resolution</a><a href="module-2.3.html">2.3 Team Health &amp; Continuous Improvement</a><a href="module-2.4.html">2.4 Responsible AI &amp; Data Governance</a><a href="module-2.5.html">2.5 Advanced Prompt Engineering for SMs</a><a href="module-2.6.html">2.6 Conflict Resolution &amp; Difficult Conversations</a><h4><span class="level-color-dot" style="background:#B8860B"></span>Level 3: Team Visuals</h4><a href="module-3.1.html">3.1 Image Generation Basics</a><a href="module-3.2.html">3.2 Scrum Master Visuals</a><h4><span class="level-color-dot" style="background:#2E4A1E"></span>Level 4: Data-Driven Scrum Mastery</h4><a href="module-4.1.html">4.1 Sprint Analytics &amp; KPI Dashboards</a><a href="module-4.2.html">4.2 Predictive Intelligence &amp; Early Warning Systems</a><a href="module-4.3.html">4.3 Measuring &amp; Communicating SM Impact</a><h4><span class="level-color-dot" style="background:#4B0082"></span>Level 5: Scaling &amp; Organizational Impact</h4><a href="module-5.1.html">5.1 The Many Hats — Role Fluency at Scale</a><a href="module-5.2.html">5.2 Multi-Team Coordination &amp; Program Support</a><a href="module-5.3.html">5.3 Organizational Change &amp; Executive Influence</a><h4><span class="level-color-dot" style="background:#007C8A"></span>Level 6: AI-Native SM Mastery</h4><a href="module-6.1.html">6.1 AI Agents &amp; Workflow Automation</a><a href="module-6.2.html">6.2 AI as Coaching Partner &amp; Practice Simulator</a><a href="module-6.3.html">6.3 Building Your AI-Augmented SM Practice</a><h4>Resources</h4><a href="course.html#resources">View All Resources</a></div>
+  <div class="page-wrapper">
+    <nav class="toc-sidebar"><h4>On This Page</h4>
+<a href="#what-you-ll-learn">What You'll Learn</a>
+<a href="#introduction">Introduction</a>
+<a href="#exercise-1-the-coaching-gym-5-min">Exercise 1: The Coaching Gym (5 min)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-2-facilitation-replay-5-min">Exercise 2: Facilitation Replay (5 min)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-3-difficulty-ladder-8-min">Exercise 3: Difficulty Ladder (8 min)</a>
+<a href="#level-1-easy-receptive-marcus" class="toc-h3">Level 1: Easy (Receptive Marcus)</a>
+<a href="#level-2-medium-deflecting-marcus" class="toc-h3">Level 2: Medium (Deflecting Marcus)</a>
+<a href="#level-3-hard-defensive-marcus" class="toc-h3">Level 3: Hard (Defensive Marcus)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-4-multi-party-simulation-7-min">Exercise 4: Multi-Party Simulation (7 min)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-5-reflective-journal-5-min">Exercise 5: Reflective Journal (5 min)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-6-edge-case-library-5-min">Exercise 6: Edge Case Library (5 min)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#signals-to-watch-for" class="toc-h3">Signals to Watch For</a>
+<a href="#when-this-doesn-t-work">When This Doesn't Work</a>
+<a href="#module-complete">Module Complete!</a>
+<a href="#next-steps">Next Steps</a>
+<a href="#quick-reference">Quick Reference</a>
+<a href="#coaching-gym" class="toc-h3">Coaching Gym</a>
+<a href="#facilitation-replay" class="toc-h3">Facilitation Replay</a>
+<a href="#difficulty-ladder" class="toc-h3">Difficulty Ladder</a>
+<a href="#multi-party-simulation" class="toc-h3">Multi-Party Simulation</a>
+<a href="#reflective-journal" class="toc-h3">Reflective Journal</a>
+<a href="#edge-case-library" class="toc-h3">Edge Case Library</a>
+</nav>
+    <div class="page-container">
+      
+    <div class="module-header">
+      <div class="breadcrumb">
+        <a href="course.html">COURSE_HOME</a> // LEVEL_6: AI-Native SM Mastery // MODULE_6.2
+      </div>
+      <div class="module-meta">
+        <span class="meta-tag duration">35 min</span>
+        <span class="meta-tag level" style="border:1px solid #007C8A; color:#007C8A">Level 6: AI-Native SM Mastery</span>
+      </div>
+      
+    <div class="objectives-list">
+      <h4>Learning Objectives</h4>
+      <ul><li>Use Copilot as deliberate practice partner for SM skills</li><li>Run difficulty-escalating simulation scenarios</li><li>Get AI feedback on facilitation and coaching approaches</li><li>Develop reflective practice using AI-assisted journaling</li></ul>
+    </div>
+    </div>
+    <div class="audio-player audio-primer" data-src="audio/module-6.2-primer.mp3">
+      <div class="audio-avatar"><img src="narrator-avatar.svg" alt="Narrator"></div>
+      <div class="audio-body">
+        <div class="audio-label">&#9670; BEFORE YOU BEGIN</div>
+        <div class="audio-controls">
+          <button class="audio-play-btn">&#9654;</button>
+          <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
+          <span class="audio-time">0:00</span>
+        </div>
+        <div class="audio-desc">Listen before reading &middot; ~2 min</div>
+      </div>
+    </div>
+    <details class="toc-mobile"><summary>On This Page</summary>
+<a href="#what-you-ll-learn">What You'll Learn</a>
+<a href="#introduction">Introduction</a>
+<a href="#exercise-1-the-coaching-gym-5-min">Exercise 1: The Coaching Gym (5 min)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-2-facilitation-replay-5-min">Exercise 2: Facilitation Replay (5 min)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-3-difficulty-ladder-8-min">Exercise 3: Difficulty Ladder (8 min)</a>
+<a href="#level-1-easy-receptive-marcus">Level 1: Easy (Receptive Marcus)</a>
+<a href="#level-2-medium-deflecting-marcus">Level 2: Medium (Deflecting Marcus)</a>
+<a href="#level-3-hard-defensive-marcus">Level 3: Hard (Defensive Marcus)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-4-multi-party-simulation-7-min">Exercise 4: Multi-Party Simulation (7 min)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-5-reflective-journal-5-min">Exercise 5: Reflective Journal (5 min)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-6-edge-case-library-5-min">Exercise 6: Edge Case Library (5 min)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#signals-to-watch-for">Signals to Watch For</a>
+<a href="#when-this-doesn-t-work">When This Doesn't Work</a>
+<a href="#module-complete">Module Complete!</a>
+<a href="#next-steps">Next Steps</a>
+<a href="#quick-reference">Quick Reference</a>
+<a href="#coaching-gym">Coaching Gym</a>
+<a href="#facilitation-replay">Facilitation Replay</a>
+<a href="#difficulty-ladder">Difficulty Ladder</a>
+<a href="#multi-party-simulation">Multi-Party Simulation</a>
+<a href="#reflective-journal">Reflective Journal</a>
+<a href="#edge-case-library">Edge Case Library</a>
+</details>
+    <div class="content">
+      <h1 id="module-6-2-ai-as-coaching-partner-practice-simulator">Module 6.2: AI as Coaching Partner & Practice Simulator</h1>
+<p><strong>Duration:</strong> 35 minutes
+<strong>Prerequisites:</strong> Module 6.1 completed</p>
+<hr>
+<h2 id="what-you-ll-learn">What You'll Learn</h2>
+<p>By the end of this module, you will:</p>
+<ol>
+<li>Use Copilot as a deliberate practice partner for Scrum Master skills</li>
+<li>Run difficulty-escalating simulation scenarios</li>
+<li>Get AI feedback on facilitation and coaching approaches</li>
+<li>Build a difficulty ladder for edge cases</li>
+<li>Develop reflective practice using AI-assisted journaling</li>
+</ol>
+<hr>
+<h2 id="introduction">Introduction</h2>
+<p>There&#39;s a fundamental challenge in Scrum Master development: the situations that matter most — difficult coaching conversations, heated retros, resistant stakeholders — are the hardest to practice safely. You can&#39;t rehearse a conflict mediation with your actual team. You can&#39;t rewind a retro that went sideways and try a different approach.</p>
+<p>Copilot changes this. It can play any team member, escalate or de-escalate on command, and then step out of character to give you honest feedback on your approach. It&#39;s not a replacement for real experience, but it&#39;s the closest thing to a coaching gym that exists.</p>
+<p>In this module, you&#39;ll build a deliberate practice system:</p>
+<ul>
+<li><strong>The Coaching Gym</strong> — structured practice with feedback</li>
+<li><strong>The Difficulty Ladder</strong> — the same scenario at increasing challenge levels</li>
+<li><strong>Multi-Party Simulations</strong> — managing competing needs in real-time</li>
+<li><strong>Reflective Journaling</strong> — AI-assisted pattern recognition in your own practice</li>
+</ul>
+<p>This module works best if you engage genuinely with the simulations. Type what you&#39;d actually say. The value comes from the feedback, not from crafting the perfect prompt.</p>
+<hr>
+<h2 id="exercise-1-the-coaching-gym-5-min">Exercise 1: The Coaching Gym (5 min)</h2>
+<p><strong>Level: Basic</strong></p>
+<p>This is your core practice format: Copilot plays a team member with a specific challenge. You coach. After the exchange, Copilot drops character and gives structured feedback.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">You are going to simulate a coaching conversation. Here's how this works:
+
+SETUP:
+- You play Marcus Chen, a backend developer on the Velocity Squad at Accenture
+- Marcus is technically strong but rarely speaks up in ceremonies
+- In Sprint 47, he had a great idea during refinement but didn't share it until after the meeting, in a DM to the Scrum Master (me)
+- He's not unhappy — he's introverted and doesn't want to "waste people's time"
+- He respects the SM but is skeptical that speaking up will change anything
+
+RULES:
+1. Stay in character as Marcus for exactly 5 exchanges (I speak, you respond as Marcus)
+2. React naturally — don't make it too easy or too hard
+3. After 5 exchanges, BREAK CHARACTER completely
+4. Give me structured feedback:
+   a. What I did well (specific moments)
+   b. What I could improve (with alternative phrasing)
+   c. Whether Marcus would actually change behavior based on this conversation
+   d. One technique I didn't try that might have worked
+
+START: I've just pulled Marcus aside after standup for a quick 1:1. I'll speak first.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A realistic back-and-forth where Marcus:</p>
+<ul>
+<li>Initially deflects (&quot;It&#39;s fine, I just didn&#39;t want to slow things down&quot;)</li>
+<li>Gradually opens up if you ask good questions</li>
+<li>Stays consistent with his character (introverted, not hostile)</li>
+</ul>
+<p>The feedback should be specific:</p>
+<ul>
+<li>&quot;When you said X, that was effective because it normalized his experience&quot;</li>
+<li>&quot;When you jumped to solutions (&#39;you should just raise your hand&#39;), Marcus shut down — try asking what would make it easier for him first&quot;</li>
+<li>&quot;Verdict: Marcus would try speaking up once, but would need follow-up encouragement&quot;</li>
+</ul>
+<div class="callout callout-reference"><span class="callout-icon">📁</span><p><strong>Reference:</strong> See <a href="resource-difficulty-ladder.html"><code>sample-files/coaching-practice/difficulty-ladder-scenarios.md</code></a> for additional character setups and scenarios.</p>
+</div>
+<hr>
+<h2 id="exercise-2-facilitation-replay-5-min">Exercise 2: Facilitation Replay (5 min)</h2>
+<p><strong>Level: Basic</strong></p>
+<p>This exercise turns past experience into learning. You describe a ceremony you facilitated, and Copilot analyzes your facilitation decisions.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Analyze my facilitation of the Sprint 46 Retrospective for the Velocity Squad.
+
+WHAT HAPPENED:
+- Format: Start/Stop/Continue (team's request — they were tired of new formats)
+- Duration: 60 minutes (planned), ran to 75 minutes
+- Attendance: Full team (7) — Priya remote via Teams
+
+SEQUENCE OF EVENTS:
+1. I opened with a safety check (thumb vote: 1-5 how safe to speak freely). Average was 3.8.
+2. Silent brainstorming on sticky notes: 10 minutes. Good volume of stickies.
+3. Grouping phase: Lisa dominated, grouping stickies her way. I let it go.
+4. Discussion: Raj raised the overcommitment pattern (3rd sprint in a row). Team agreed but no one owned the action.
+5. James got frustrated about testing being an afterthought. Said "no one listens to QA." Marcus went quiet.
+6. I tried to mediate between James and the group. Said "everyone's perspective is valued." James rolled his eyes.
+7. Priya had connection issues during the James moment and missed 5 minutes.
+8. Actions: We agreed to 3 actions but didn't assign owners. I said "we'll figure that out."
+9. Closed by thanking everyone. Energy was low.
+
+Analyze:
+1. **WHAT I DID WELL** — specific facilitation decisions that worked
+2. **MISSED OPPORTUNITIES** — moments where a different choice would have changed the outcome
+3. **THE JAMES MOMENT** — what was really happening and how I could have handled it differently
+4. **PRIYA'S EXPERIENCE** — how the remote participant was served (or not)
+5. **ACTION QUALITY** — why "we'll figure that out" kills follow-through
+6. **ALTERNATIVE APPROACHES** — what I could do differently in the Sprint 47 retro
+7. **FACILITATION SCORE** — rate me 1-10 on: safety creation, participation equity, conflict navigation, action quality, time management
+
+Be direct. I'm here to improve, not to feel good.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Honest analysis including:</p>
+<ul>
+<li>The safety check was smart, but a 3.8 average means 1-2 people felt unsafe — you should have addressed that before proceeding</li>
+<li>Letting Lisa dominate grouping was a missed opportunity to distribute ownership</li>
+<li>The James moment: &quot;everyone&#39;s perspective is valued&quot; is a dismissive platitude when someone is expressing genuine frustration. Better: &quot;James, that sounds like a real concern. Can you give us a specific example from this sprint?&quot;</li>
+<li>Priya missing the most important 5 minutes of the retro is a facilitation failure for remote inclusion</li>
+<li>Actions without owners have near-zero follow-through rate</li>
+</ul>
+<hr>
+<h2 id="exercise-3-difficulty-ladder-8-min">Exercise 3: Difficulty Ladder (8 min)</h2>
+<p><strong>Level: Intermediate</strong></p>
+<p>This exercise takes one scenario and escalates it through three difficulty levels. The point is to stretch your coaching range and discover where your approach breaks down.</p>
+<h3 id="level-1-easy-receptive-marcus">Level 1: Easy (Receptive Marcus)</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Simulate a coaching conversation about Marcus speaking up in ceremonies.
+
+DIFFICULTY: EASY
+- Marcus is receptive and self-aware
+- He acknowledges the pattern: "Yeah, I know I should speak up more"
+- He's open to suggestions and willing to try something new
+- He just needs encouragement and a concrete first step
+
+I'm the Scrum Master. 5 exchanges, then feedback. I'll start.</code></pre></div>
+<h3 id="level-2-medium-deflecting-marcus">Level 2: Medium (Deflecting Marcus)</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Same scenario — coaching Marcus on speaking up in ceremonies.
+
+DIFFICULTY: MEDIUM
+- Marcus deflects with "I'm fine, really" and "It's not a big deal"
+- He minimizes the impact: "My ideas aren't that different from what others say"
+- He subtly redirects to other topics
+- He's not hostile but is clearly uncomfortable being singled out
+- He'll only engage if I find the right angle — something that matters to HIM, not to the team process
+
+I'm the Scrum Master. 5 exchanges, then feedback. I'll start.</code></pre></div>
+<h3 id="level-3-hard-defensive-marcus">Level 3: Hard (Defensive Marcus)</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Same scenario — coaching Marcus on speaking up in ceremonies.
+
+DIFFICULTY: HARD
+- Marcus is defensive: "I don't see why this is a problem"
+- He pushes back: "I contribute through my code. Not everyone needs to be loud."
+- He hints that he thinks ceremonies are wasteful
+- If pushed, he gets quiet and gives one-word answers (shutting down)
+- He's carrying frustration from a previous team where he was criticized for "not being a team player"
+- The only way in is to genuinely validate his perspective first, then find mutual ground
+
+I'm the Scrum Master. 5 exchanges, then feedback. Compare my performance across all three difficulty levels.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Across the three levels:</p>
+<ul>
+<li>Your coaching approach that works at Level 1 (direct suggestion) fails at Level 3</li>
+<li>The feedback reveals your default patterns: Do you jump to solutions? Ask enough questions? Handle resistance or retreat from it?</li>
+<li>At Level 3, the feedback should identify whether you earned Marcus&#39;s trust or lost it</li>
+</ul>
+<div class="callout callout-reference"><span class="callout-icon">📁</span><p><strong>Reference:</strong> See <a href="resource-difficulty-ladder.html"><code>sample-files/coaching-practice/difficulty-ladder-scenarios.md</code></a> for additional difficulty ladder scenarios (coaching a disengaged PO, managing a tech lead who bypasses process, handling a team member with personal issues affecting work).</p>
+</div>
+<hr>
+<h2 id="exercise-4-multi-party-simulation-7-min">Exercise 4: Multi-Party Simulation (7 min)</h2>
+<p><strong>Level: Intermediate</strong></p>
+<p>Real facilitation isn&#39;t 1:1 — it&#39;s managing multiple people with competing needs simultaneously. This exercise simulates a retro with three team members who each have different agendas.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Simulate a Sprint 47 Retrospective segment where I'm facilitating a discussion about the sprint's biggest challenge.
+
+YOU PLAY THREE CHARACTERS (label each response clearly):
+
+**Lisa Chen (Tech Lead):**
+- Frustrated that the team overcommitted AGAIN
+- Blames Raj for adding stories mid-sprint
+- She's right about the facts but her delivery is aggressive
+- She's been carrying too much load and it's showing
+
+**Raj Patel (Product Owner):**
+- Defensive about the mid-sprint addition ("stakeholders demanded it")
+- Feels attacked by Lisa's tone
+- Wants to redirect to "what we delivered" not "what went wrong"
+- Actually feels guilty but can't show it
+
+**James Kim (QA Lead):**
+- Sees an opening to push his testing-first agenda
+- Keeps saying "if we had better test coverage, this wouldn't happen"
+- Not wrong, but is using the conflict to advance his own priority
+- Gets frustrated when the conversation stays on process instead of technical practices
+
+RULES:
+1. I facilitate. You respond as all three characters, clearly labeled.
+2. Characters should react to EACH OTHER, not just to me.
+3. Escalate tension naturally in the first 3 rounds.
+4. If I facilitate well, allow de-escalation. If I don't, let it get worse.
+5. After 5 rounds, break character and evaluate:
+   a. How I managed the Lisa-Raj tension
+   b. Whether I gave James appropriate airtime without letting him derail
+   c. Whether the discussion moved toward actionable outcomes
+   d. What a masterful facilitator would have done differently
+
+I'll open the discussion. Go.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A messy, realistic group dynamic where:</p>
+<ul>
+<li>Lisa and Raj talk past each other unless you intervene</li>
+<li>James keeps pivoting to testing regardless of the topic</li>
+<li>If you address only the loudest voice, the others disengage</li>
+<li>The feedback reveals whether you managed the room or got managed by it</li>
+</ul>
+<p>Key facilitation skills being tested:</p>
+<ul>
+<li>Separating facts from emotions (Lisa is right about overcommitment but her tone is the problem)</li>
+<li>Protecting psychological safety (Raj is feeling attacked)</li>
+<li>Parking lot discipline (James&#39;s point is valid but this isn&#39;t the moment)</li>
+<li>Moving from venting to action</li>
+</ul>
+<div class="callout callout-reference"><span class="callout-icon">📁</span><p><strong>Reference:</strong> See <a href="resource-multi-party-sim.html"><code>sample-files/coaching-practice/multi-party-simulation-setup.md</code></a> for additional multi-party scenarios and character configurations.</p>
+</div>
+<hr>
+<h2 id="exercise-5-reflective-journal-5-min">Exercise 5: Reflective Journal (5 min)</h2>
+<p><strong>Level: Advanced</strong></p>
+<p>The best Scrum Masters have a reflective practice. This exercise builds an AI-assisted journaling system that helps you spot patterns in your own growth.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">You are my reflective practice partner. I'm going to share my end-of-day reflection, and I want you to help me see patterns and growth edges.
+
+TODAY'S REFLECTION (Sprint 47, Day 3 — Wednesday):
+
+WHAT HAPPENED:
+- Morning standup ran 20 minutes (target 15). Marcus had nothing to share. Lisa gave a 5-minute status update I should have cut short.
+- Refinement session went well. Used the silent brainstorming technique from Module 2.1. More voices than usual.
+- Had a 1:1 with Priya about her remote experience. She said she sometimes feels like an afterthought. I didn't know what to say.
+- Raj asked me to "just add one more story" to the sprint. I pushed back for the first time. He wasn't happy.
+- End of day: Emma flagged that the caching layer docs are incomplete. I forgot to follow up from Monday.
+
+WHAT I'M FEELING:
+- Proud of pushing back on Raj but anxious about the relationship impact
+- Guilty about the Priya conversation — I should have been more prepared
+- Frustrated with myself about the forgotten follow-up
+- Energized by the refinement session — silent brainstorming actually works
+
+Analyze my day:
+1. **PATTERNS** — What recurring themes do you see? (Compare with previous entries if I've shared them)
+2. **GROWTH MOMENTS** — Where did I stretch beyond my comfort zone?
+3. **BLIND SPOTS** — What might I be missing or avoiding?
+4. **TOMORROW'S FOCUS** — One specific thing to practice tomorrow
+5. **PRIYA FOLLOW-UP** — Help me prepare for a better conversation. What should I have said? What should I say next time I see her?
+
+Keep your analysis under 300 words. Be a thoughtful coach, not a cheerleader.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Insightful analysis:</p>
+<ul>
+<li>Pattern: You&#39;re growing in assertiveness (Raj pushback) but still hesitant in emotional conversations (Priya)</li>
+<li>Growth: The Raj moment is significant — that&#39;s a boundary you haven&#39;t held before</li>
+<li>Blind spot: The forgotten follow-up suggests your tracking system has gaps — this is what Module 6.1&#39;s automation solves</li>
+<li>Tomorrow&#39;s focus: Prepare for the Priya follow-up. Don&#39;t wing emotional conversations.</li>
+<li>Priya prep: &quot;Priya, I&#39;ve been thinking about what you shared. I don&#39;t want you to feel like an afterthought. Can you help me understand what would make ceremonies feel more inclusive for you?&quot;</li>
+</ul>
+<div class="callout callout-reference"><span class="callout-icon">📁</span><p><strong>Reference:</strong> See <a href="resource-reflective-journal-sample.html"><code>sample-files/coaching-practice/reflective-journal-template.md</code></a> for a daily reflection template with prompts.</p>
+</div>
+<hr>
+<h2 id="exercise-6-edge-case-library-5-min">Exercise 6: Edge Case Library (5 min)</h2>
+<p><strong>Level: Advanced</strong></p>
+<p>Every experienced SM has a collection of &quot;I wish I&#39;d known how to handle that&quot; moments. This exercise builds a library of difficult scenarios with multiple approaches.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me build an Edge Case Library for Scrum Master situations. For each scenario below, provide:
+
+1. **THE SCENARIO** — What's happening on the surface
+2. **THE PSYCHOLOGY** — What's really going on underneath
+3. **APPROACH A** — Direct/confrontational approach (with exact language)
+4. **APPROACH B** — Indirect/supportive approach (with exact language)
+5. **APPROACH C** — Systemic approach (changing the environment, not the person)
+6. **WHICH TO USE WHEN** — Decision criteria for choosing A, B, or C
+
+SCENARIOS:
+
+1. **The Silent Superstar:** Your best developer (Lisa) does excellent work but is burning out. She won't admit it. She says "I'm fine" but worked late every day this sprint.
+
+2. **The Disengaged PO:** Raj shows up to ceremonies but is clearly checked out. He approves stories without reading them. The team is starting to notice.
+
+3. **The Process Rebel:** A senior developer joins the team and openly questions "why we need all these meetings." Other team members start agreeing.
+
+4. **The Toxic Positivity:** A team member (Emma) insists everything is fine in every retro. Her positivity is blocking the team from addressing real issues.
+
+5. **The External Pressure:** A VP (Jennifer Walsh) starts attending standups "just to listen." The team freezes up. Standup becomes a status report.
+
+6. **The Trust Fracture:** Two team members had a conflict outside of work. They're professional but the collaboration has stopped. PRs sit unreviewed. Pairing doesn't happen.
+
+Format as a reference card I can keep and consult when these situations arise.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A practical reference with three distinct approaches per scenario:</p>
+<ul>
+<li><strong>The Silent Superstar:</strong> Direct: &quot;Lisa, I&#39;ve noticed you&#39;ve worked late every day. I&#39;m concerned.&quot; Indirect: Create a team-wide workload discussion in retro so she&#39;s not singled out. Systemic: Implement WIP limits that make overload visible.</li>
+<li><strong>The VP in Standup:</strong> Direct: Talk to Jennifer privately about the impact. Indirect: Restructure standup so it&#39;s genuinely boring for observers. Systemic: Create a separate stakeholder update cadence that meets Jennifer&#39;s actual need.</li>
+</ul>
+<p>The key insight: there&#39;s rarely one right approach. The best SMs have a repertoire and choose based on the person, the relationship, and the stakes.</p>
+<hr>
+<blockquote><h3 id="signals-to-watch-for">Signals to Watch For</h3>
+<p>As you build a simulation practice, watch for these signals:</p>
+<p><strong>Healthy practice:</strong></p>
+<ul>
+<li>You notice your real-world conversations improving — fewer surprises, more prepared responses</li>
+<li>You start recognizing patterns in team dynamics before they escalate</li>
+<li>Your reflective journal reveals growth trends over weeks</li>
+<li>You choose simulations that target your weaknesses, not your strengths</li>
+</ul>
+<p><strong>Unhealthy practice:</strong></p>
+<ul>
+<li>You &quot;win&quot; every simulation by crafting perfect prompts instead of practicing genuine responses</li>
+<li>You use AI feedback as a substitute for real feedback from your team and peers</li>
+<li>You over-prepare for conversations, making them feel scripted and inauthentic</li>
+<li>You simulate instead of having the actual conversation you&#39;re avoiding</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="when-this-doesn-t-work">When This Doesn't Work</h2>
+<p>Simulation practice has real limitations:</p>
+<ul>
+<li><strong>AI characters are too predictable.</strong> Real people are messier, more contradictory, and more creative in their resistance. Fix: use simulations for preparation, not prediction. The goal is to expand your repertoire, not to script the conversation.</li>
+<li><strong>Feedback lacks organizational context.</strong> Copilot doesn&#39;t know your company culture, your manager&#39;s expectations, or the political dynamics. Fix: supplement AI feedback with peer coaching and mentorship.</li>
+<li><strong>Reflective journaling feels performative.</strong> If you&#39;re writing for the AI instead of for yourself, the reflection loses value. Fix: write honestly first, then share with Copilot for analysis.</li>
+<li><strong>Difficulty ladders create false confidence.</strong> Succeeding in a simulation doesn&#39;t mean you&#39;ll succeed in the real conversation. Fix: treat simulations as warmups, not dress rehearsals. Stay humble.</li>
+<li><strong>Multi-party simulations can&#39;t replicate nonverbal cues.</strong> Real facilitation is 50% reading the room — body language, energy, eye contact. Fix: practice the verbal skills here, practice the nonverbal skills in real ceremonies.</li>
+</ul>
+<hr>
+<h2 id="module-complete">Module Complete!</h2>
+<p>You now know how to:</p>
+<ul>
+<li>✅ Use Copilot as a coaching gym for structured skill practice</li>
+<li>✅ Analyze past facilitation for specific improvement opportunities</li>
+<li>✅ Build difficulty ladders that stretch your coaching range</li>
+<li>✅ Run multi-party simulations for realistic facilitation practice</li>
+<li>✅ Maintain an AI-assisted reflective journal for ongoing growth</li>
+<li>✅ Build an edge case library as a practical reference for difficult situations</li>
+</ul>
+<hr>
+<h2 id="next-steps">Next Steps</h2>
+<p>Continue to <strong>Module 6.3: Building Your AI-Augmented SM Practice</strong> — the final module of the course.</p>
+<hr>
+<h2 id="quick-reference">Quick Reference</h2>
+<h3 id="coaching-gym">Coaching Gym</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Simulate a coaching conversation. You play [name], a [role] who [challenge].
+Character traits: [list]. Rules: 5 exchanges in character, then break character
+and give feedback on: what I did well, what to improve, whether behavior would
+change, one technique I didn't try.</code></pre></div>
+<h3 id="facilitation-replay">Facilitation Replay</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Analyze my facilitation of [ceremony]. What happened: [sequence of events].
+Rate me on: safety creation, participation equity, conflict navigation,
+action quality, time management. Be direct.</code></pre></div>
+<h3 id="difficulty-ladder">Difficulty Ladder</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Same scenario at 3 levels.
+Easy: [character is receptive]. Medium: [character deflects].
+Hard: [character is defensive]. 5 exchanges each, then compare my
+performance across all three levels.</code></pre></div>
+<h3 id="multi-party-simulation">Multi-Party Simulation</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Simulate a [ceremony] segment. You play [N] characters: [name/role/agenda for each].
+Characters react to each other, not just to me. Escalate naturally.
+After 5 rounds: evaluate my facilitation.</code></pre></div>
+<h3 id="reflective-journal">Reflective Journal</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Today's reflection: What happened: [events]. What I'm feeling: [honest assessment].
+Analyze: patterns, growth moments, blind spots, tomorrow's focus.
+Keep analysis under 300 words. Coach, not cheerleader.</code></pre></div>
+<h3 id="edge-case-library">Edge Case Library</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">For [scenario]: surface-level description, underlying psychology,
+three approaches (direct, indirect, systemic) with exact language,
+and decision criteria for choosing between them.</code></pre></div>
+<hr>
+<p><strong>One more module to go. Let&#39;s build your complete AI-augmented practice in Module 6.3!</strong></p>
+
+    </div>
+    <div class="audio-player audio-reflection" data-src="audio/module-6.2-reflection.mp3">
+      <div class="audio-avatar" style="border-color:#7a6a5a"><img src="alice-avatar.svg" alt="Alice"></div>
+      <div class="audio-body">
+        <div class="audio-label">&#9670; REFLECT + ACT</div>
+        <div class="audio-controls">
+          <button class="audio-play-btn">&#9654;</button>
+          <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
+          <span class="audio-time">0:00</span>
+        </div>
+        <div class="audio-desc">Listen after reading &middot; ~1 min</div>
+      </div>
+    </div>
+    <div class="mark-complete-section">
+      <button class="mark-complete-btn" data-module="6.2">Mark as Complete</button>
+    </div>
+    <div class="nav-footer"><a href="module-6.1.html" class="nav-btn prev">&larr; 6.1 AI Agents &amp; Workflow Automation</a><a href="course.html" class="nav-btn home">Home</a><a href="module-6.3.html" class="nav-btn next">6.3 Building Your AI-Augmented SM Practice &rarr;</a></div><div class="keyboard-hint">&larr; &rarr; to navigate &middot; Esc for home</div>
+  
+    </div>
+  </div>
+  <footer class="site-footer">
+    COPILOT_FOR_AI-ENABLED_SCRUM_MASTERS &middot; V2.0 &middot; INTERNAL_TRAINING_MATERIAL
+  </footer>
+  <script>
+(function() {
+  // ─── Copy to Clipboard ───
+  document.querySelectorAll('.code-block-wrapper').forEach(function(wrapper) {
+    var btn = wrapper.querySelector('.copy-btn');
+    var pre = wrapper.querySelector('pre');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', function() {
+      var text = pre.textContent;
+      var pasteKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
+      var copiedMsg = 'Copied! ' + pasteKey + '+V to paste';
+      function showCopied() {
+        btn.textContent = copiedMsg;
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      }
+      navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+        // Fallback for file:// protocol
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied();
+      });
+    });
+  });
+
+  // ─── TOC Scroll Spy ───
+  var tocLinks = document.querySelectorAll('.toc-sidebar a');
+  if (tocLinks.length > 0) {
+    var headings = [];
+    tocLinks.forEach(function(link) {
+      var id = link.getAttribute('href');
+      if (id && id.startsWith('#')) {
+        var el = document.getElementById(id.slice(1));
+        if (el) headings.push({ el: el, link: link });
+      }
+    });
+    if (headings.length > 0) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(function(l) { l.classList.remove('active'); });
+            var match = headings.find(function(h) { return h.el === entry.target; });
+            if (match) match.link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -70% 0px' });
+      headings.forEach(function(h) { observer.observe(h.el); });
+    }
+  }
+
+  // ─── Reading Progress Bar ───
+  var progressBar = document.querySelector('.reading-progress');
+  if (progressBar) {
+    window.addEventListener('scroll', function() {
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(progress, 100) + '%';
+    });
+  }
+
+  // ─── Progress Tracking (localStorage) ───
+  var STORAGE_KEY = 'sm-course-progress';
+  function getProgress() {
+    try {
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return data.completedModules || [];
+    } catch(e) { return []; }
+  }
+  function saveProgress(modules) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ completedModules: modules }));
+    } catch(e) {}
+  }
+
+  // Mark Complete button
+  var markBtn = document.querySelector('.mark-complete-btn');
+  if (markBtn) {
+    var moduleId = markBtn.getAttribute('data-module');
+    var completed = getProgress();
+    if (completed.indexOf(moduleId) !== -1) {
+      markBtn.textContent = '\u2713 Completed';
+      markBtn.classList.add('completed');
+    }
+    markBtn.addEventListener('click', function() {
+      var list = getProgress();
+      if (list.indexOf(moduleId) === -1) {
+        list.push(moduleId);
+        saveProgress(list);
+        markBtn.textContent = '\u2713 Completed';
+        markBtn.classList.add('completed');
+      }
+    });
+  }
+
+  // Index page: show completion badges
+  document.querySelectorAll('.module-card').forEach(function(card) {
+    var mid = card.getAttribute('data-module');
+    if (mid && getProgress().indexOf(mid) !== -1) {
+      var badge = card.querySelector('.module-complete-badge');
+      if (badge) badge.style.display = 'inline';
+    }
+  });
+
+  // Index page: update progress stat
+  var progressStat = document.getElementById('progress-stat');
+  if (progressStat) {
+    var total = parseInt(progressStat.getAttribute('data-total') || '27');
+    var done = getProgress().length;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    progressStat.textContent = pct + '%';
+  }
+
+  // ─── Dark Mode ───
+  var darkBtn = document.querySelector('.dark-toggle');
+  if (darkBtn) {
+    var saved = localStorage.getItem('sm-course-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      darkBtn.textContent = '\u2600';
+    }
+    darkBtn.addEventListener('click', function() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('sm-course-theme', 'light');
+        darkBtn.textContent = '\u263E';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('sm-course-theme', 'dark');
+        darkBtn.textContent = '\u2600';
+      }
+    });
+  }
+
+  // ─── Keyboard Navigation ───
+  var prevLink = document.querySelector('.nav-btn.prev');
+  var nextLink = document.querySelector('.nav-btn.next');
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && prevLink) { prevLink.click(); }
+    else if (e.key === 'ArrowRight' && nextLink) { nextLink.click(); }
+    else if (e.key === 'Escape') {
+      var homeLink = document.querySelector('.header-brand');
+      if (homeLink) homeLink.click();
+    }
+  });
+
+  // ─── Audio Players ───
+  document.querySelectorAll('.audio-player').forEach(function(player) {
+    var src = player.getAttribute('data-src');
+    if (!src) return;
+    var btn = player.querySelector('.audio-play-btn');
+    var fill = player.querySelector('.audio-progress-fill');
+    var bar = player.querySelector('.audio-progress-bar');
+    var time = player.querySelector('.audio-time');
+    var audio = new Audio(src);
+    function fmt(s) {
+      var m = Math.floor(s / 60); var sec = Math.floor(s % 60);
+      return m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+    btn.addEventListener('click', function() {
+      if (audio.paused) { audio.play(); btn.textContent = '⏸'; }
+      else { audio.pause(); btn.textContent = '▶'; }
+    });
+    audio.addEventListener('timeupdate', function() {
+      if (!audio.duration) return;
+      fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+    });
+    audio.addEventListener('ended', function() { btn.textContent = '▶'; fill.style.width = '0%'; });
+    bar.addEventListener('click', function(e) {
+      if (!audio.duration) return;
+      audio.currentTime = (e.offsetX / bar.offsetWidth) * audio.duration;
+    });
+  });
+
+  // ─── Mobile Drawer ───
+  var menuBtn = document.querySelector('.mobile-menu-btn');
+  var overlay = document.querySelector('.mobile-drawer-overlay');
+  var drawer = document.querySelector('.mobile-drawer');
+  var closeBtn = document.querySelector('.mobile-drawer-close');
+  if (menuBtn && overlay && drawer) {
+    menuBtn.addEventListener('click', function() {
+      overlay.classList.add('open');
+      drawer.classList.add('open');
+    });
+    function closeDrawer() {
+      overlay.classList.remove('open');
+      drawer.classList.remove('open');
+    }
+    overlay.addEventListener('click', closeDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  }
+})();
+</script>
+  <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');</script>
+</body>
+</html>

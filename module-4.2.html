@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4.2: Predictive Intelligence &amp; Early Warning Systems - Copilot SM Course</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700;900&display=swap');
+
+:root {
+  --white: #ffffff;
+  --cream: #F0F0F0;
+  --cream-dark: #E5E5E5;
+  --cream-darker: #D0D0D0;
+  --warm-gray: #999999;
+  --warm-gray-dark: #666666;
+  --border: #000000;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #555555;
+  --accent-lime: #CCFF00;
+  --primary-olive: #4A554A;
+  --header-h: 60px;
+  --level-accent: #4A554A;
+  --level-accent-light: #E0E5E0;
+  --level-accent-dark: #2A352A;
+  --bg-primary: #ffffff;
+  --bg-secondary: #F0F0F0;
+  --bg-code: #0A0A0A;
+  --text-code: #CCFF00;
+  --border-color: #000000;
+  --grid-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="dark"] {
+  --white: #0A0A0A;
+  --cream: #141414;
+  --cream-dark: #1E1E1E;
+  --cream-darker: #0F0F0F;
+  --warm-gray: #3A3A3A;
+  --warm-gray-dark: #888888;
+  --border: #CCFF00;
+  --text-primary: #F0F0F0;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-code: #000000;
+  --text-code: #CCFF00;
+  --border-color: #CCFF00;
+  --grid-color: rgba(204,255,0,0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: var(--white);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', 'Impact', sans-serif; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ─── Reading Progress Bar ─── */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 6px; z-index: 200;
+  background: var(--accent-lime);
+  width: 0%;
+}
+
+/* ─── Header ─── */
+.site-header {
+  position: sticky; top: 6px; z-index: 100;
+  height: var(--header-h); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 4px solid var(--border);
+}
+.header-inner {
+  width: 100%; max-width: 1100px; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-brand {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+  font-weight: 400; color: var(--text-primary); text-decoration: none;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.header-right { display: flex; align-items: center; gap: 8px; }
+.header-home {
+  font-size: 0.8rem; color: var(--text-primary); text-decoration: none;
+  padding: 6px 14px; border: 2px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+}
+.header-home:hover { background: var(--text-primary); color: var(--white); }
+
+/* Dark Mode Toggle */
+.dark-toggle {
+  background: none; border: 2px solid var(--border);
+  padding: 5px 10px; cursor: pointer; font-size: 1rem;
+  color: var(--text-primary);
+}
+.dark-toggle:hover { background: var(--text-primary); color: var(--white); }
+
+/* Mobile Menu Toggle */
+.mobile-menu-btn {
+  display: none; background: none; border: 2px solid var(--border);
+  padding: 6px 10px; cursor: pointer;
+  font-size: 1.2rem; color: var(--text-primary);
+}
+
+/* ─── Mobile Nav Drawer ─── */
+.mobile-drawer-overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); z-index: 300;
+}
+.mobile-drawer-overlay.open { display: block; }
+.mobile-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  background: var(--white); z-index: 301; overflow-y: auto;
+  transform: translateX(100%); transition: transform 0.2s ease;
+  padding: 20px; border-left: 4px solid var(--border);
+}
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-close {
+  background: none; border: 2px solid var(--border); font-size: 0.85rem; cursor: pointer;
+  color: var(--text-primary); float: right; padding: 4px 10px;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.mobile-drawer-close:hover { background: var(--text-primary); color: var(--white); }
+.mobile-drawer h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em; margin: 16px 0 6px;
+  color: var(--text-muted);
+}
+.mobile-drawer a {
+  display: block; padding: 6px 8px; text-decoration: none;
+  color: var(--text-primary); font-size: 0.9rem; font-weight: 600;
+}
+.mobile-drawer a:hover { background: var(--text-primary); color: var(--white); }
+.mobile-drawer .level-color-dot {
+  display: inline-block; width: 8px; height: 8px;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ─── Layout ─── */
+.page-wrapper { display: flex; max-width: 1100px; margin: 0 auto; }
+.page-container {
+  max-width: 860px; flex: 1; min-width: 0;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 35px) 24px 80px;
+}
+
+/* ─── TOC Sidebar ─── */
+.toc-sidebar {
+  position: sticky; top: calc(var(--header-h) + 35px);
+  width: 220px; max-height: calc(100vh - var(--header-h) - 60px);
+  overflow-y: auto; padding: 0 16px 0 0; flex-shrink: 0;
+  align-self: flex-start; margin-top: calc(var(--header-h) + 35px);
+}
+.toc-sidebar h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.toc-sidebar a {
+  display: block; padding: 3px 0 3px 10px; text-decoration: none;
+  font-size: 0.8rem; color: var(--text-muted);
+  border-left: 3px solid transparent;
+  line-height: 1.4; font-weight: 600;
+}
+.toc-sidebar a:hover { color: var(--text-primary); background: var(--accent-lime); }
+.toc-sidebar a.active {
+  color: var(--text-primary); border-left-color: var(--accent-lime);
+  font-weight: 700; background: var(--cream);
+}
+.toc-sidebar a.toc-h3 { padding-left: 20px; font-size: 0.75rem; }
+
+/* Mobile TOC */
+.toc-mobile {
+  display: none; margin-bottom: 20px; background: var(--cream);
+  border: 2px solid var(--border); padding: 12px 16px;
+}
+.toc-mobile summary {
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; color: var(--text-primary); text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-mobile a {
+  display: block; padding: 4px 0; text-decoration: none;
+  font-size: 0.82rem; color: var(--text-muted); font-weight: 600;
+}
+.toc-mobile a:hover { color: var(--text-primary); }
+
+/* ─── Index Page ─── */
+.hero {
+  text-align: left; padding-bottom: 40px;
+  border-bottom: 4px solid var(--border); margin-bottom: 40px;
+}
+.hero h1 {
+  font-size: 4rem; letter-spacing: 0.02em; line-height: 0.95; margin-bottom: 16px;
+}
+.hero .subtitle {
+  font-size: 1.1rem; color: var(--text-secondary);
+  max-width: none; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-left: 4px solid var(--primary-olive); padding-left: 16px;
+}
+.hero .meta {
+  font-size: 0.85rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  margin-top: 16px;
+}
+.hero .meta span { margin: 0 6px; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 40px;
+}
+.stat-card {
+  background: var(--white); border: 4px solid var(--border);
+  padding: 18px 14px; text-align: center;
+}
+.stat-card .number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem; font-weight: 400;
+  color: var(--text-primary); line-height: 1;
+}
+.stat-card .label {
+  font-size: 0.7rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+  font-weight: 700;
+}
+.stat-card.progress-card .number { font-size: 1.8rem; }
+
+.level-section { margin-bottom: 32px; }
+.level-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 3px solid var(--border);
+}
+.level-badge {
+  color: var(--white); font-size: 0.7rem; font-weight: 900;
+  padding: 4px 10px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.level-header h3 {
+  font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0;
+  letter-spacing: 0.04em;
+}
+.level-header .level-desc {
+  color: var(--text-muted); font-size: 0.88rem; font-weight: 600;
+}
+
+.module-list { list-style: none; display: grid; gap: 6px; }
+.module-card {
+  display: flex; align-items: center;
+  background: var(--white); border: 2px solid var(--border);
+  padding: 12px 18px;
+  text-decoration: none; color: inherit;
+}
+.module-card:hover {
+  background: var(--text-primary); color: var(--white);
+}
+.module-card:hover .module-id { color: var(--accent-lime); }
+.module-card:hover .module-info .duration { color: var(--accent-lime); }
+.module-card:active { transform: translateY(1px); }
+.module-id {
+  font-weight: 700; color: var(--level-accent);
+  min-width: 2.8rem; font-size: 0.95rem;
+}
+.module-info { flex: 1; }
+.module-info .title { font-weight: 700; font-size: 0.95rem; }
+.module-info .duration { font-size: 0.78rem; color: var(--text-muted); }
+.module-arrow { color: var(--warm-gray); font-size: 1.2rem; margin-left: 8px; }
+.module-card:hover .module-arrow { color: var(--accent-lime); }
+.module-complete-badge {
+  color: #16a34a; font-size: 1.1rem; margin-left: 8px;
+}
+
+/* ─── Resource Section on Index ─── */
+.resources-section {
+  margin-top: 40px; padding-top: 32px;
+  border-top: 4px solid var(--border);
+}
+.resources-section > h3 {
+  font-size: 1.6rem; color: var(--text-primary); margin-bottom: 16px;
+}
+.resource-section-group { margin-bottom: 28px; }
+.resource-section-group > h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem;
+  font-weight: 400; color: var(--text-primary); margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.resource-category { margin-bottom: 16px; }
+.resource-category h5 {
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem;
+  font-weight: 700; color: var(--text-muted);
+  margin-bottom: 6px; padding-left: 2px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px;
+}
+.resource-link {
+  display: block; background: var(--white);
+  border: 2px solid var(--border);
+  padding: 8px 14px; text-decoration: none;
+  color: var(--text-primary); font-size: 0.88rem; font-weight: 600;
+}
+.resource-link:hover {
+  background: var(--text-primary); color: var(--white);
+}
+
+/* ─── Module Pages ─── */
+.module-header {
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 4px solid var(--border);
+}
+.module-header .breadcrumb {
+  font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+}
+.module-header .breadcrumb a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent-lime);
+}
+.module-header .breadcrumb a:hover { background: var(--accent-lime); }
+
+.module-meta {
+  display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+}
+.meta-tag {
+  font-size: 0.75rem; padding: 3px 10px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.meta-tag.duration { background: var(--level-accent-light); color: var(--level-accent-dark); border: 2px solid var(--level-accent); }
+.meta-tag.level { background: var(--cream); color: var(--text-muted); border: 2px solid var(--border); }
+
+.objectives-list {
+  margin-top: 12px; padding: 12px 16px;
+  background: var(--cream); border: 2px solid var(--border);
+  border-left: 5px solid var(--level-accent);
+}
+.objectives-list h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.objectives-list ul { padding-left: 1.2rem; margin: 0; }
+.objectives-list li {
+  font-size: 0.88rem; color: var(--text-secondary);
+  margin: 2px 0; font-weight: 600;
+}
+
+/* ─── Markdown Content ─── */
+.content { background: var(--white); padding: 0; }
+
+.content h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; font-weight: 400;
+  color: var(--text-primary); margin: 2rem 0 1rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.content h1:first-child { margin-top: 0; }
+
+.content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; font-weight: 400;
+  color: var(--text-primary); margin: 2.5rem 0 0.75rem;
+  padding-bottom: 6px; border-bottom: 3px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem; font-weight: 400;
+  color: var(--text-primary); margin: 1.5rem 0 0.5rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text-primary); margin: 1.2rem 0 0.4rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content p { margin: 0.75rem 0; color: var(--text-secondary); }
+
+.content ul, .content ol { margin: 0.75rem 0; padding-left: 1.5rem; }
+.content li { margin: 0.3rem 0; color: var(--text-secondary); }
+.content li p { margin: 0.25rem 0; }
+
+.content strong { color: var(--text-primary); }
+
+.content a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent-lime);
+}
+.content a:hover { background: var(--accent-lime); }
+
+/* Blockquote / Callout base */
+.content blockquote {
+  border-left: 5px solid var(--level-accent);
+  background: var(--cream); padding: 12px 18px;
+  margin: 1rem 0;
+}
+.content blockquote p { color: var(--text-secondary); margin: 0.25rem 0; }
+
+/* Callout variants */
+.callout { padding: 14px 18px; margin: 1rem 0; border-left: 5px solid; }
+.callout p { margin: 0.25rem 0; }
+.callout-icon { font-size: 1.1rem; margin-right: 6px; }
+
+.callout-tip { background: #f0fdf4; border-left-color: #16a34a; }
+.callout-tip p { color: #15803d; }
+[data-theme="dark"] .callout-tip { background: #0f2918; }
+
+.callout-warning { background: #fefce8; border-left-color: #ca8a04; }
+.callout-warning p { color: #854d0e; }
+[data-theme="dark"] .callout-warning { background: #2a2008; }
+
+.callout-reference { background: #eff6ff; border-left-color: #2563eb; }
+.callout-reference p { color: #1e40af; }
+[data-theme="dark"] .callout-reference { background: #0a1628; }
+
+.callout-try { background: #faf5ff; border-left-color: #9333ea; }
+.callout-try p { color: #6b21a8; }
+[data-theme="dark"] .callout-try { background: #1a0a28; }
+
+/* Dark mode exercise card readability fix (ISS-017) */
+[data-theme="dark"] .exercise-card { background: #1a1a1a; }
+[data-theme="dark"] .exercise-card .exercise-badge { background: #CCFF00; color: #000; }
+
+/* Code blocks with copy button */
+.content code {
+  background: var(--cream-dark); color: var(--text-primary);
+  padding: 2px 6px; border: 1px solid var(--border);
+  font-size: 0.87em; font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+.code-block-wrapper {
+  position: relative; margin: 1rem 0;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3);
+  color: #94a3b8; padding: 4px 10px;
+  font-size: 0.75rem; cursor: pointer; opacity: 0;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.code-block-wrapper:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--accent-lime); color: #000; border-color: var(--accent-lime); }
+.copy-btn.copied { color: var(--accent-lime); border-color: var(--accent-lime); }
+
+.content pre {
+  background: var(--bg-code); color: var(--text-code);
+  padding: 18px 20px; border: 2px solid var(--border);
+  overflow-x: auto; margin: 0;
+  font-size: 0.87rem; line-height: 1.55;
+}
+.content pre code {
+  background: none; color: inherit; padding: 0; font-size: inherit; border: none;
+}
+
+/* ─── Audio Players ─────────────────────────────────────────────────────── */
+.audio-player {
+  display: flex; flex-direction: row; gap: 0.85rem; align-items: center;
+  border: 1.5px solid var(--border); padding: 0.75rem 1rem;
+  margin: 1.25rem 0; font-family: 'Courier New', monospace;
+  background: var(--bg-secondary);
+}
+.audio-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--level-accent); overflow: hidden;
+}
+.audio-avatar img { width: 100%; height: 100%; display: block; }
+.audio-body { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; min-width: 0; }
+.audio-primer { border-color: var(--level-accent); }
+.audio-reflection { border-color: #7a6a5a; }
+.audio-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--level-accent); text-transform: uppercase;
+}
+.audio-reflection .audio-label { color: #9a8a7a; }
+.audio-controls { display: flex; align-items: center; gap: 0.75rem; }
+.audio-controls { display: flex; align-items: center; gap: 0.6rem; }
+.audio-play-btn {
+  background: var(--level-accent); color: #fff; border: none;
+  width: 1.85rem; height: 1.85rem; font-size: 0.8rem;
+  cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.audio-reflection .audio-play-btn { background: #7a6a5a; }
+.audio-play-btn:hover { opacity: 0.85; }
+.audio-progress-bar {
+  flex: 1; height: 3px; background: var(--border); cursor: pointer; position: relative;
+}
+.audio-progress-fill { height: 100%; width: 0%; background: var(--level-accent); transition: width 0.25s linear; }
+.audio-reflection .audio-progress-fill { background: #9a8a7a; }
+.audio-time { font-size: 0.7rem; color: var(--text-secondary); min-width: 2.8rem; text-align: right; }
+.audio-desc { font-size: 0.68rem; color: var(--text-secondary); letter-spacing: 0.04em; }
+
+/* Tables */
+.content table {
+  width: 100%; border-collapse: collapse;
+  margin: 1rem 0; font-size: 0.9rem;
+}
+.content th {
+  background: var(--cream); color: var(--text-primary);
+  font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+  text-align: left;
+  padding: 8px 12px; border-bottom: 3px solid var(--border);
+  font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.content td {
+  padding: 8px 12px; border-bottom: 2px solid var(--cream-darker);
+  color: var(--text-secondary);
+}
+.content tr:hover td { background: var(--accent-lime); color: var(--text-primary); }
+
+.content hr { border: none; border-top: 3px solid var(--border); margin: 2rem 0; }
+.content img { max-width: 100%; border: 2px solid var(--border); margin: 1rem 0; }
+
+/* Exercise Cards */
+.exercise-card {
+  background: var(--cream); border: 4px solid var(--border);
+  border-left: 5px solid var(--level-accent);
+  padding: 20px 24px; margin: 1.5rem 0;
+}
+.exercise-card .exercise-badge {
+  display: inline-block; background: var(--text-primary); color: var(--accent-lime);
+  font-size: 0.7rem; font-weight: 900; padding: 3px 10px;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* Collapsible sections */
+.content details {
+  margin: 0.75rem 0; border: 2px solid var(--border);
+}
+.content details summary {
+  padding: 10px 16px; cursor: pointer; font-weight: 700;
+  background: var(--cream); color: var(--text-primary);
+  font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.02em;
+}
+.content details summary:hover { background: var(--text-primary); color: var(--white); }
+.content details[open] summary { border-bottom: 2px solid var(--border); }
+.content details > :not(summary) { padding: 0 16px; }
+.content details > p { padding: 8px 16px; }
+
+/* ─── Mark Complete Button ─── */
+.mark-complete-section {
+  text-align: center; margin: 32px 0 16px;
+  padding: 20px; background: var(--cream); border: 2px solid var(--border);
+}
+.mark-complete-btn {
+  background: var(--text-primary); color: var(--white);
+  border: 2px solid var(--text-primary); padding: 12px 28px;
+  font-size: 0.85rem; font-weight: 900; cursor: pointer;
+  font-family: 'Source Sans 3', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.mark-complete-btn:hover { background: var(--accent-lime); color: var(--text-primary); border-color: var(--text-primary); }
+.mark-complete-btn:active { transform: translateY(1px); }
+.mark-complete-btn.completed {
+  background: #16a34a; border-color: #16a34a; color: white; cursor: default;
+}
+
+/* ─── Navigation Footer ─── */
+.nav-footer {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 32px;
+  padding-top: 20px; border-top: 4px solid var(--border);
+  gap: 12px;
+}
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px;
+  text-decoration: none; font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.nav-btn.prev {
+  color: var(--text-primary); background: var(--white);
+  border: 2px solid var(--border);
+}
+.nav-btn.prev:hover { background: var(--text-primary); color: var(--white); }
+.nav-btn.next {
+  color: var(--text-primary); background: var(--accent-lime);
+  border: 2px solid var(--text-primary); margin-left: auto;
+}
+.nav-btn.next:hover { background: var(--text-primary); color: var(--accent-lime); }
+.nav-btn.home {
+  color: var(--text-primary); background: var(--white);
+  border: 2px solid var(--border);
+}
+.nav-btn.home:hover { background: var(--text-primary); color: var(--white); }
+.nav-btn:active { transform: translateY(1px); }
+
+.keyboard-hint {
+  text-align: center; margin-top: 12px;
+  font-size: 0.75rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
+}
+
+/* ─── Footer ─── */
+.site-footer {
+  text-align: center; padding: 28px 24px;
+  color: var(--warm-gray); font-size: 0.78rem;
+  border-top: 4px solid var(--level-accent); margin-top: 48px;
+  background: var(--text-primary);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* ─── Landing Page ─── */
+.landing-hero {
+  padding: 60px 0 40px;
+  border-bottom: 4px solid var(--border);
+  margin-bottom: 0;
+}
+.landing-hero .system-tag {
+  display: inline-block; background: var(--accent-lime); color: #000;
+  padding: 4px 14px; font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.2em;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.landing-hero h1 {
+  font-size: 5rem; line-height: 0.9; margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+.landing-hero .tagline {
+  font-size: 1.15rem; color: var(--text-secondary);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  border-left: 4px solid var(--primary-olive); padding-left: 16px;
+  max-width: 600px; line-height: 1.5;
+}
+
+.landing-status-bar {
+  background: var(--text-primary); color: var(--white);
+  padding: 24px; margin-bottom: 0;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 20px;
+  border-bottom: 4px solid var(--primary-olive);
+}
+.landing-status-bar .status-group {
+  display: flex; align-items: center; gap: 24px;
+}
+.landing-status-bar .status-item {
+  display: flex; flex-direction: column;
+}
+.landing-status-bar .status-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--accent-lime); font-weight: 900;
+  text-transform: uppercase;
+}
+.landing-status-bar .status-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.04em;
+}
+.landing-status-bar .divider {
+  width: 1px; height: 40px; background: #333;
+}
+.landing-cta-btn {
+  display: inline-block; padding: 14px 32px;
+  background: var(--accent-lime); color: #000;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.85rem; font-weight: 900;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; border: 2px solid var(--accent-lime);
+}
+.landing-cta-btn:hover {
+  background: #fff; color: #000; border-color: #fff;
+}
+.landing-cta-btn:active { transform: translateY(1px); }
+
+.landing-section {
+  padding: 48px 0; border-bottom: 4px solid var(--border);
+}
+.landing-section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 3px solid var(--border); padding-bottom: 12px;
+  margin-bottom: 32px;
+}
+.landing-section-header h2 {
+  font-size: 2.4rem; border: none; padding: 0; margin: 0;
+}
+.landing-section-header .version-tag {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+.landing-outcomes {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.landing-outcome {
+  background: var(--white); border: 2px solid var(--border);
+  padding: 24px;
+}
+.landing-outcome .outcome-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem; color: var(--cream-darker);
+  line-height: 1; margin-bottom: 8px;
+  opacity: 0.4;
+}
+.landing-outcome h3 {
+  font-size: 1.1rem; margin-bottom: 8px;
+  border: none; letter-spacing: 0.04em;
+}
+.landing-outcome p {
+  font-size: 0.88rem; color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.landing-levels {
+  display: grid; gap: 12px;
+}
+.landing-level {
+  display: flex; align-items: stretch;
+  border: 2px solid var(--border); background: var(--white);
+  overflow: hidden;
+}
+.landing-level .level-num {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 80px; padding: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; color: #fff; letter-spacing: 0.04em;
+}
+.landing-level .level-body {
+  flex: 1; padding: 20px 24px;
+  border-left: 4px solid var(--border);
+}
+.landing-level .level-body h3 {
+  font-size: 1.1rem; margin: 0 0 4px; border: none;
+}
+.landing-level .level-body p {
+  font-size: 0.85rem; color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+.landing-level .level-body .module-count {
+  font-size: 0.72rem; color: var(--text-muted);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.landing-audience {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.landing-audience-card {
+  border: 2px solid var(--border); padding: 24px;
+  background: var(--white);
+}
+.landing-audience-card h3 {
+  font-size: 1rem; margin-bottom: 12px; border: none;
+}
+.landing-audience-card ul {
+  list-style: none; padding: 0;
+}
+.landing-audience-card li {
+  padding: 4px 0; font-size: 0.88rem;
+  color: var(--text-secondary); font-weight: 600;
+  border-bottom: 1px solid var(--cream-darker);
+}
+.landing-audience-card li:last-child { border-bottom: none; }
+.landing-audience-card li::before {
+  content: '//'; margin-right: 8px;
+  color: var(--accent-lime); font-weight: 900;
+}
+
+.landing-bottom-cta {
+  padding: 48px 0; text-align: center;
+  border-bottom: 4px solid var(--border);
+}
+.landing-bottom-cta h2 {
+  font-size: 3rem; margin-bottom: 16px;
+  border: none; padding: 0;
+}
+.landing-bottom-cta p {
+  color: var(--text-secondary); font-size: 1rem;
+  font-weight: 600; margin-bottom: 28px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .landing-hero h1 { font-size: 2.8rem; }
+  .landing-status-bar { flex-direction: column; align-items: flex-start; }
+  .landing-status-bar .divider { width: 100%; height: 1px; }
+  .landing-audience { grid-template-columns: 1fr; }
+  .landing-section-header h2 { font-size: 1.8rem; }
+  .landing-outcomes { grid-template-columns: 1fr; }
+  .landing-level .level-num { min-width: 60px; font-size: 1.5rem; }
+}
+
+/* ─── Print ─── */
+@media print {
+  .site-header, .nav-footer, .site-footer, .toc-sidebar, .toc-mobile,
+  .copy-btn, .reading-progress, .mark-complete-section, .keyboard-hint,
+  .dark-toggle, .mobile-menu-btn, .mobile-drawer-overlay { display: none !important; }
+  .content { padding: 0; }
+  .page-container { max-width: 100%; padding: 0; }
+  .page-wrapper { display: block; }
+  body { font-size: 12pt; background-image: none; }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .toc-sidebar { display: none; }
+  .toc-mobile { display: block; }
+}
+
+@media (max-width: 768px) {
+  .page-container { padding: calc(var(--header-h) + 20px) 16px 60px; }
+  .hero h1 { font-size: 2.4rem; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .header-inner { padding: 0 16px; }
+  .nav-footer { flex-wrap: wrap; }
+  .mobile-menu-btn { display: block; }
+}
+</style>
+  <style>:root{--level-accent:#2E4A1E;--level-accent-light:#C4D4B8;--level-accent-dark:#1A3010;}</style>
+</head>
+<body>
+  <div class="reading-progress"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-brand">COPILOT_SM_COURSE</a>
+      <div class="header-right">
+        <a href="course.html" class="header-home">COURSE_HOME</a>
+        <button class="dark-toggle" aria-label="Toggle dark mode">&#9790;</button>
+        <button class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-drawer-overlay"></div>
+  <div class="mobile-drawer"><button class="mobile-drawer-close">[CLOSE]</button>
+<h4 style="margin-top:0">Course Modules</h4><h4><span class="level-color-dot" style="background:#2D6B5E"></span>Level 1: Foundation</h4><a href="module-1.1.html">1.1 Welcome to Microsoft Copilot</a><a href="module-1.2.html">1.2 Setting Up Your Workspace</a><a href="module-1.3.html">1.3 Your First Scrum Master Tasks</a><a href="module-1.4.html">1.4 Researcher &amp; Analyst Agents</a><a href="module-1.5.html">1.5 Persona Prompting</a><a href="module-1.6.html">1.6 Building Context with Memory</a><a href="module-1.7.html">1.7 Copilot Across M365 Apps</a><a href="module-1.8.html">1.8 Copilot in Microsoft Teams</a><a href="module-1.9.html">1.9 Copilot in Outlook</a><a href="module-1.10.html">1.10 SharePoint &amp; Collaboration</a><h4><span class="level-color-dot" style="background:#1E3A6E"></span>Level 2: Advanced SM Workflows</h4><a href="module-2.1.html">2.1 Facilitating Ceremonies with Copilot</a><a href="module-2.2.html">2.2 Impediment Management &amp; Resolution</a><a href="module-2.3.html">2.3 Team Health &amp; Continuous Improvement</a><a href="module-2.4.html">2.4 Responsible AI &amp; Data Governance</a><a href="module-2.5.html">2.5 Advanced Prompt Engineering for SMs</a><a href="module-2.6.html">2.6 Conflict Resolution &amp; Difficult Conversations</a><h4><span class="level-color-dot" style="background:#B8860B"></span>Level 3: Team Visuals</h4><a href="module-3.1.html">3.1 Image Generation Basics</a><a href="module-3.2.html">3.2 Scrum Master Visuals</a><h4><span class="level-color-dot" style="background:#2E4A1E"></span>Level 4: Data-Driven Scrum Mastery</h4><a href="module-4.1.html">4.1 Sprint Analytics &amp; KPI Dashboards</a><a href="module-4.2.html">4.2 Predictive Intelligence &amp; Early Warning Systems</a><a href="module-4.3.html">4.3 Measuring &amp; Communicating SM Impact</a><h4><span class="level-color-dot" style="background:#4B0082"></span>Level 5: Scaling &amp; Organizational Impact</h4><a href="module-5.1.html">5.1 The Many Hats — Role Fluency at Scale</a><a href="module-5.2.html">5.2 Multi-Team Coordination &amp; Program Support</a><a href="module-5.3.html">5.3 Organizational Change &amp; Executive Influence</a><h4><span class="level-color-dot" style="background:#007C8A"></span>Level 6: AI-Native SM Mastery</h4><a href="module-6.1.html">6.1 AI Agents &amp; Workflow Automation</a><a href="module-6.2.html">6.2 AI as Coaching Partner &amp; Practice Simulator</a><a href="module-6.3.html">6.3 Building Your AI-Augmented SM Practice</a><h4>Resources</h4><a href="course.html#resources">View All Resources</a></div>
+  <div class="page-wrapper">
+    <nav class="toc-sidebar"><h4>On This Page</h4>
+<a href="#what-you-ll-learn">What You'll Learn</a>
+<a href="#introduction-from-rearview-mirror-to-windshield">Introduction: From Rearview Mirror to Windshield</a>
+<a href="#exercise-1-signal-inventory-basic">Exercise 1: Signal Inventory (Basic)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-2-5-days-before-sprint-failure-checklist-basic">Exercise 2: &quot;5 Days Before Sprint Failure&quot; Checklist (Basic)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-3-automated-signal-detection-prompts-intermediate">Exercise 3: Automated Signal Detection Prompts (Intermediate)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-4-the-correlation-trap-intermediate">Exercise 4: The Correlation Trap (Intermediate)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-5-intervention-playbook-design-advanced">Exercise 5: Intervention Playbook Design (Advanced)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-6-prediction-audit-advanced">Exercise 6: Prediction Audit (Advanced)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#when-this-doesn-t-work">When This Doesn't Work</a>
+<a href="#module-complete">Module Complete!</a>
+<a href="#next-steps">Next Steps</a>
+<a href="#quick-reference">Quick Reference</a>
+<a href="#signal-inventory" class="toc-h3">Signal Inventory</a>
+<a href="#sprint-failure-post-mortem" class="toc-h3">Sprint Failure Post-Mortem</a>
+<a href="#automated-detection-prompt" class="toc-h3">Automated Detection Prompt</a>
+<a href="#correlation-check" class="toc-h3">Correlation Check</a>
+<a href="#intervention-playbook" class="toc-h3">Intervention Playbook</a>
+<a href="#prediction-audit" class="toc-h3">Prediction Audit</a>
+</nav>
+    <div class="page-container">
+      
+    <div class="module-header">
+      <div class="breadcrumb">
+        <a href="course.html">COURSE_HOME</a> // LEVEL_4: Data-Driven Scrum Mastery // MODULE_4.2
+      </div>
+      <div class="module-meta">
+        <span class="meta-tag duration">35 min</span>
+        <span class="meta-tag level" style="border:1px solid #2E4A1E; color:#2E4A1E">Level 4: Data-Driven Scrum Mastery</span>
+      </div>
+      
+    <div class="objectives-list">
+      <h4>Learning Objectives</h4>
+      <ul><li>Build early warning systems from existing team data</li><li>Identify leading indicators that predict sprint failure</li><li>Create automated signal detection prompts</li><li>Distinguish correlation from causation in team data</li></ul>
+    </div>
+    </div>
+    <div class="audio-player audio-primer" data-src="audio/module-4.2-primer.mp3">
+      <div class="audio-avatar"><img src="narrator-avatar.svg" alt="Narrator"></div>
+      <div class="audio-body">
+        <div class="audio-label">&#9670; BEFORE YOU BEGIN</div>
+        <div class="audio-controls">
+          <button class="audio-play-btn">&#9654;</button>
+          <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
+          <span class="audio-time">0:00</span>
+        </div>
+        <div class="audio-desc">Listen before reading &middot; ~2 min</div>
+      </div>
+    </div>
+    <details class="toc-mobile"><summary>On This Page</summary>
+<a href="#what-you-ll-learn">What You'll Learn</a>
+<a href="#introduction-from-rearview-mirror-to-windshield">Introduction: From Rearview Mirror to Windshield</a>
+<a href="#exercise-1-signal-inventory-basic">Exercise 1: Signal Inventory (Basic)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-2-5-days-before-sprint-failure-checklist-basic">Exercise 2: &quot;5 Days Before Sprint Failure&quot; Checklist (Basic)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-3-automated-signal-detection-prompts-intermediate">Exercise 3: Automated Signal Detection Prompts (Intermediate)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-4-the-correlation-trap-intermediate">Exercise 4: The Correlation Trap (Intermediate)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-5-intervention-playbook-design-advanced">Exercise 5: Intervention Playbook Design (Advanced)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-6-prediction-audit-advanced">Exercise 6: Prediction Audit (Advanced)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#when-this-doesn-t-work">When This Doesn't Work</a>
+<a href="#module-complete">Module Complete!</a>
+<a href="#next-steps">Next Steps</a>
+<a href="#quick-reference">Quick Reference</a>
+<a href="#signal-inventory">Signal Inventory</a>
+<a href="#sprint-failure-post-mortem">Sprint Failure Post-Mortem</a>
+<a href="#automated-detection-prompt">Automated Detection Prompt</a>
+<a href="#correlation-check">Correlation Check</a>
+<a href="#intervention-playbook">Intervention Playbook</a>
+<a href="#prediction-audit">Prediction Audit</a>
+</details>
+    <div class="content">
+      <h1 id="module-4-2-predictive-intelligence-early-warning-systems">Module 4.2: Predictive Intelligence & Early Warning Systems</h1>
+<p><strong>Duration:</strong> 35 minutes
+<strong>Prerequisites:</strong> Module 4.1 completed</p>
+<hr>
+<h2 id="what-you-ll-learn">What You'll Learn</h2>
+<p>By the end of this module, you will:</p>
+<ol>
+<li>Build an early warning system from existing team data</li>
+<li>Identify 5 leading indicators that predict sprint failure 3-5 days early</li>
+<li>Create automated signal detection prompts</li>
+<li>Distinguish correlation from causation in team data</li>
+<li>Design intervention playbooks triggered by specific signals</li>
+</ol>
+<hr>
+<h2 id="introduction-from-rearview-mirror-to-windshield">Introduction: From Rearview Mirror to Windshield</h2>
+<p>Module 4.1 taught you to analyze what happened. This module teaches you to see what&#39;s about to happen.</p>
+<p>Most Scrum Masters learn about sprint failures at the Sprint Review. By then it&#39;s too late. The data was there on Day 5 -- they just weren&#39;t looking at it. The Velocity Squad&#39;s Sprint 44 is a case study. Velocity dropped from 45 to 35, sprint goal achievement fell to 50%. The team felt blindsided. But the signals were visible days before the sprint ended.</p>
+<p>Your job isn&#39;t to predict the future. It&#39;s to notice the present sooner.</p>
+<hr>
+<h2 id="exercise-1-signal-inventory-basic">Exercise 1: Signal Inventory (Basic)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Before building an early warning system, you need to know what data sources exist and which ones contain leading indicators.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">I'm a Scrum Master for the Velocity Squad (7-person team, Sprint 47, AKX project at Accenture).
+
+I want to build an early warning system that detects sprint problems 3-5 days before they become visible in a Sprint Review.
+
+AVAILABLE DATA SOURCES:
+- Daily standup notes (who said what, blockers raised)
+- Jira board (story status, WIP count, blocker flags)
+- Sprint burndown (daily points remaining)
+- PR review queue (open PRs, review time)
+- Team health survey (bi-weekly)
+- Slack/Teams message patterns (volume, after-hours messages)
+- Calendar data (meeting load per person)
+- Impediment log
+
+For each data source:
+
+1. **WHAT LEADING INDICATORS CAN I EXTRACT?**
+   - Specific signals that predict trouble
+   - How early does each signal appear before the problem manifests?
+
+2. **SIGNAL STRENGTH**
+   - Rate each: Strong predictor / Moderate / Weak
+   - False positive risk (how often does this signal fire without a real problem?)
+
+3. **COLLECTION DIFFICULTY**
+   - Easy (already available), Medium (need to start tracking), Hard (requires tooling)
+
+4. **THE TOP 5 EARLY WARNING SIGNALS**
+   - Ranked by prediction strength + ease of collection
+   - For each: what it looks like, when to check, what threshold triggers action
+
+Present as a prioritized signal inventory table.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Copilot will identify signals like:</p>
+<ul>
+<li><strong>Burndown slope change at Day 3-4</strong> (Strong predictor, Easy): If the burndown is flat or rising by mid-sprint, the sprint is at risk. 2-3 day early warning.</li>
+<li><strong>WIP exceeding team size</strong> (Strong, Easy): More stories in progress than team members means nothing is finishing. 3-5 day early warning.</li>
+<li><strong>Blocker age &gt; 2 days</strong> (Strong, Easy): Unresolved blockers that persist past 48 hours rarely self-resolve.</li>
+<li><strong>Daily Scrum tone shift</strong> (Moderate, Medium): When updates shift from &quot;I will...&quot; to &quot;I&#39;m still working on...&quot; across multiple people. 2-3 day warning.</li>
+<li><strong>After-hours activity spike</strong> (Moderate, Medium): Sudden increase in late messages or weekend commits signals someone is struggling.</li>
+</ul>
+<hr>
+<h2 id="exercise-2-5-days-before-sprint-failure-checklist-basic">Exercise 2: "5 Days Before Sprint Failure" Checklist (Basic)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Let&#39;s use a real example. Sprint 44 was the Velocity Squad&#39;s worst sprint: velocity 35, goal achievement 50%. Let&#39;s work backwards from the failure to find what was visible at Day 5.</p>
+<p><strong>Reference <a href="resource-sprint-44-signals.html"><code>sample-files/early-warning/sprint-44-daily-signals.md</code></a>:</strong></p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me perform a post-mortem timeline analysis of the Velocity Squad's Sprint 44.
+
+SPRINT 44 OUTCOME:
+- Velocity: 35 (planned: 48, previous sprint: 45)
+- Sprint goal achievement: 50%
+- 3 stories carried over
+- David (UX) became unavailable mid-sprint
+- Team morale dropped significantly
+
+WHAT WE KNOW HAPPENED (day by day):
+- Day 1-2: Sprint started normally, team committed to 48 points
+- Day 3: David mentioned in standup he had competing priorities from another team
+- Day 4: First design-dependent story blocked, team continued other work
+- Day 5: Second design-dependent story blocked, burndown starting to flatten
+- Day 6: Lisa (senior dev) started working evenings to compensate
+- Day 7: Team acknowledged sprint goal was at risk in standup
+- Day 8: Emergency scope reduction discussion
+- Day 9-10: Scramble to complete what they could
+
+ANALYSIS:
+1. **AT EACH DAY, WHAT WAS VISIBLE?**
+   - What data point was available?
+   - Who would have seen it?
+   - What should have happened?
+
+2. **THE 5 MISSED SIGNALS**
+   - What could an SM have detected at Day 3? Day 4? Day 5?
+   - What action at Day 3 could have changed the outcome?
+   - What action at Day 5 could have limited the damage?
+
+3. **BUILD THE CHECKLIST**
+   Create a "Mid-Sprint Health Check" I can run at Day 5 of every sprint:
+   - 10 yes/no questions
+   - If 3+ answers are concerning, take action
+   - Specific actions for each failing check
+
+4. **THE INTERVENTION WINDOW**
+   - How early is "early enough" to save a sprint?
+   - What's the latest point where intervention still helps?
+   - What changes at each day?</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A timeline showing that by Day 3, the David signal was already visible. By Day 5, the burndown data confirmed the problem. Key missed intervention points:</p>
+<ul>
+<li><strong>Day 3 (earliest):</strong> David&#39;s competing priorities mentioned. SM action: Immediately assess which stories depend on David, negotiate priority with other team&#39;s SM, alert PO to potential scope risk.</li>
+<li><strong>Day 5 (still recoverable):</strong> Two stories blocked, burndown flat. SM action: Emergency scope negotiation with PO, re-plan remaining sprint around non-design stories, communicate revised forecast to stakeholders.</li>
+</ul>
+<p>The mid-sprint health checklist should include items like: &quot;Are all in-progress stories moving daily?&quot;, &quot;Are any blockers older than 24 hours?&quot;, &quot;Is the burndown tracking within 10% of ideal?&quot;, &quot;Has anyone mentioned competing priorities?&quot;</p>
+<hr>
+<h2 id="exercise-3-automated-signal-detection-prompts-intermediate">Exercise 3: Automated Signal Detection Prompts (Intermediate)</h2>
+<p><strong>Time:</strong> 8 minutes</p>
+<p>Now let&#39;s create reusable prompts you can run weekly to scan for trouble across different data sources. Each prompt has a built-in threshold that triggers action.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Create 5 automated early warning detection prompts I can run weekly as a Scrum Master for the Velocity Squad.
+
+Each prompt should:
+- Scan a specific data source
+- Have a clear threshold that triggers action
+- Output a simple RED / YELLOW / GREEN signal
+- Include the specific action to take for each signal level
+
+PROMPT 1: BURNDOWN HEALTH CHECK (Run: Day 5 of each sprint)
+- Input: Current burndown data (points remaining vs. ideal)
+- Threshold: &gt;15% deviation from ideal = YELLOW, &gt;30% = RED
+- Output: Signal + root cause hypothesis + recommended action
+
+PROMPT 2: WIP &amp; FLOW ANALYSIS (Run: Every standup)
+- Input: Current board state (stories by status)
+- Threshold: WIP &gt; team size = YELLOW, stories stuck &gt;2 days = RED
+- Output: Signal + bottleneck location + recommended action
+
+PROMPT 3: TEAM ENERGY SCAN (Run: Wednesday of each sprint week)
+- Input: Standup notes from the week so far
+- Threshold: 2+ people expressing frustration/blockers = YELLOW, tone shift across team = RED
+- Output: Signal + affected individuals + recommended conversation
+
+PROMPT 4: DEPENDENCY &amp; BLOCKER RADAR (Run: Daily)
+- Input: Current blockers, external dependencies, waiting items
+- Threshold: Any blocker &gt;24 hours = YELLOW, &gt;48 hours = RED
+- Output: Signal + blocker aging report + escalation recommendation
+
+PROMPT 5: SPRINT COMMITMENT REALITY CHECK (Run: Day 3 and Day 7)
+- Input: Stories completed vs. planned, velocity trend, team capacity changes
+- Threshold: &lt;40% done at Day 5 = YELLOW, &lt;25% = RED
+- Output: Signal + completion forecast + scope adjustment recommendation
+
+For each prompt:
+- Write the complete, copy-paste ready prompt
+- Include example input data from the Velocity Squad
+- Show example output for GREEN, YELLOW, and RED scenarios
+- Explain when false positives might occur and how to handle them</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Five complete, ready-to-use prompts. For example, the Burndown Health Check prompt would include:</p>
+<p><strong>GREEN example:</strong> &quot;Day 5, 22 points remaining of 48 planned. Ideal: 24. Status: GREEN. Team is tracking slightly ahead. No action needed.&quot;</p>
+<p><strong>YELLOW example:</strong> &quot;Day 5, 35 points remaining of 48 planned. Ideal: 24. Deviation: 46%. Status: RED. 3 stories still in &#39;In Progress&#39; with no movement since Day 3. Hypothesis: Design dependency blocking front-end stories. Recommended action: Emergency scope discussion with PO, identify which stories can be completed without design input.&quot;</p>
+<p>False positive guidance: &quot;YELLOW on Day 3 may be premature -- some teams back-load completions. Check again on Day 5 before acting.&quot;</p>
+<hr>
+<h2 id="exercise-4-the-correlation-trap-intermediate">Exercise 4: The Correlation Trap (Intermediate)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Copilot is excellent at finding patterns. But patterns aren&#39;t always meaningful. This exercise builds your critical thinking muscle.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">I've noticed something in the Velocity Squad data:
+
+OBSERVATION:
+When David Kim (UX designer, shared across 3 teams) attends all standups in a sprint, our velocity is higher. When he misses standups, velocity drops.
+
+DATA:
+- Sprint 40: David attended 9/10 standups, Velocity 48
+- Sprint 41: David attended 10/10, Velocity 52
+- Sprint 42: David attended 8/10, Velocity 45
+- Sprint 43: David attended 5/10, Velocity 38
+- Sprint 44: David attended 3/10, Velocity 35
+- Sprint 45: David attended 7/10, Velocity 42
+- Sprint 46: David attended 9/10, Velocity 55
+- Sprint 47: David attended 8/10, Velocity 48
+
+This looks like strong correlation. But before I act on it:
+
+1. **IS THIS CORRELATION OR CAUSATION?**
+   - What's the correlation coefficient?
+   - Does David's standup attendance CAUSE higher velocity?
+   - Or is there a confounding variable?
+
+2. **ALTERNATIVE EXPLANATIONS**
+   - What else could explain both observations?
+   - David's attendance might be a proxy for _______
+   - The real causal factor might be _______
+
+3. **THE DANGER OF ACTING ON CORRELATION**
+   - If I pressure David to attend all standups, what happens?
+   - What if his attendance isn't the cause?
+   - How could this damage trust?
+
+4. **THE RIGHT APPROACH**
+   - How should I investigate this further?
+   - What additional data would confirm or deny causation?
+   - What questions should I ask (and who should I ask)?
+
+5. **OTHER CORRELATION TRAPS IN AGILE**
+   - Give me 3 more common correlation-not-causation traps that SMs fall into
+   - For each: what it looks like, why it's wrong, what to do instead
+
+Teach me to think critically about data patterns, not just react to them.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Copilot will walk through the fallacy:</p>
+<ul>
+<li><strong>The confounding variable:</strong> David&#39;s Daily Scrum (standup) attendance is likely a proxy for his availability to the team. When he&#39;s available, he attends Daily Scrums AND delivers design work. The cause of higher velocity isn&#39;t Daily Scrum attendance -- it&#39;s design capacity.</li>
+<li><strong>The danger:</strong> If you pressure David to attend Daily Scrums while still splitting his time across 3 teams, you&#39;ve solved nothing. He&#39;ll attend Daily Scrums but still not have time to do design work. Worse, you&#39;ve added meeting overhead to an already overloaded person.</li>
+<li><strong>The right approach:</strong> Ask David directly: &quot;When you&#39;re less available, is it because of competing team demands?&quot; Track design work completion separately from Daily Scrum attendance.</li>
+</ul>
+<p>Common SM correlation traps:</p>
+<ol>
+<li>&quot;Longer sprint planning = higher velocity&quot; (actually: well-refined backlogs produce both)</li>
+<li>&quot;Pair programming = slower velocity&quot; (short-term: yes. But defect rate drops, so total cycle time improves)</li>
+<li>&quot;Remote work = lower collaboration&quot; (Priya is remote and highly collaborative; the variable is inclusion practices, not location)</li>
+</ol>
+<hr>
+<h2 id="exercise-5-intervention-playbook-design-advanced">Exercise 5: Intervention Playbook Design (Advanced)</h2>
+<p><strong>Time:</strong> 7 minutes</p>
+<p>An early warning system is useless without a playbook. For each signal, you need: what triggers it, what to do first, when to escalate, and how to know if it worked.</p>
+<p><strong>Reference <a href="resource-intervention-playbook.html"><code>sample-files/early-warning/intervention-playbook-template.md</code></a>:</strong></p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me design an Intervention Playbook for the Velocity Squad. For each early warning signal, I need a complete response protocol.
+
+SIGNAL 1: BURNDOWN STALL (burndown flat for 2+ days)
+- Trigger condition: [exact threshold]
+- First response (within 4 hours): [specific SM action]
+- If unresolved after 24 hours: [escalation step]
+- If unresolved after 48 hours: [escalation step]
+- Measurement: How do I know the intervention worked?
+- Post-incident: What do I add to the retro?
+
+SIGNAL 2: WIP EXPLOSION (WIP &gt; team size)
+- Trigger condition: [exact threshold]
+- First response: [specific SM action]
+- Escalation path: [who, when, how]
+- Measurement: [success criteria]
+- Post-incident: [retro input]
+
+SIGNAL 3: BLOCKER AGING (any blocker &gt; 48 hours)
+- Trigger condition: [exact threshold]
+- First response: [specific SM action]
+- Escalation path: [who, when, how]
+- Measurement: [success criteria]
+- Post-incident: [retro input]
+
+SIGNAL 4: TEAM ENERGY DROP (multiple people expressing frustration)
+- Trigger condition: [exact threshold]
+- First response: [specific SM action]
+- Escalation path: [who, when, how]
+- Measurement: [success criteria]
+- Post-incident: [retro input]
+
+SIGNAL 5: SCOPE CREEP (new work added after sprint commitment)
+- Trigger condition: [exact threshold]
+- First response: [specific SM action]
+- Escalation path: [who, when, how]
+- Measurement: [success criteria]
+- Post-incident: [retro input]
+
+For each signal, make the response actions SPECIFIC to the Velocity Squad:
+- Name the actual people involved (Raj as PO, Jennifer Walsh as VP, Lisa as senior dev, etc.)
+- Reference actual team dynamics (Priya's timezone, David's shared capacity, Marcus's junior status)
+- Include the exact words I might say in each situation
+
+Also create a ONE-PAGE CHEAT SHEET I can pin to my monitor with all 5 signals and first responses.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A detailed playbook with entries like:</p>
+<p><strong>SIGNAL 1: BURNDOWN STALL</strong></p>
+<ul>
+<li><strong>Trigger:</strong> Burndown shows &lt;5% reduction in remaining points over any 2-day window after Day 3</li>
+<li><strong>First response (4 hours):</strong> Check board for stuck stories. Walk to each person with an in-progress item (or message Priya on Teams). Ask: &quot;What&#39;s between you and moving this to done today?&quot; Listen for implicit blockers they haven&#39;t raised.</li>
+<li><strong>24-hour escalation:</strong> Bring data to Raj: &quot;We have X points remaining with Y days left. Here are the 3 stories not moving. I recommend [scope adjustment].&quot;</li>
+<li><strong>48-hour escalation:</strong> Formal scope renegotiation. Inform Jennifer Walsh if sprint goal is at risk and it&#39;s related to a systemic issue (design capacity, environment, etc.).</li>
+<li><strong>Measurement:</strong> Burndown resumes downward trend within 24 hours of intervention.</li>
+</ul>
+<p>Plus a one-page cheat sheet formatted for quick reference:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Check</th>
+<th>Trigger</th>
+<th>First Response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Burndown Stall</td>
+<td>Day 3, 5, 7</td>
+<td>Flat 2 days</td>
+<td>Walk the board, ask each person</td>
+</tr>
+<tr>
+<td>WIP Explosion</td>
+<td>Daily</td>
+<td>WIP &gt; 7</td>
+<td>Stop starting, start finishing</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="exercise-6-prediction-audit-advanced">Exercise 6: Prediction Audit (Advanced)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>The ultimate test: apply your early warning system retroactively. Could you have detected Sprint 44&#39;s failure by Day 3?</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Run a retroactive prediction audit on the Velocity Squad's Sprint 44.
+
+SPRINT 44 OUTCOME: Velocity 35 (planned 48), goal achievement 50%, 3 stories carried over.
+
+Apply the early warning system we built to Sprint 44's daily data:
+
+DAY-BY-DAY SIGNALS:
+- Day 1: Normal start. 48 points committed. All stories in "To Do." David confirmed availability.
+- Day 2: 3 stories moved to "In Progress." Normal burndown. David's standup update was brief.
+- Day 3: David mentioned competing deadline from Team B. 1 design-dependent story ready for review but David hasn't started. WIP = 5 (normal). Burndown: 42 points remaining (ideal: 38.4).
+- Day 4: David did not attend standup. 1 story blocked waiting for design. Burndown: 40 points remaining (ideal: 28.8). Lisa started working on a non-design story instead.
+- Day 5: 2 stories blocked. Burndown: 38 points remaining (ideal: 24). Marcus asked in standup if he should start a new story or help with blocked ones. No answer given.
+
+AUDIT QUESTIONS:
+
+1. **DAY 3 DETECTION**
+   - Which signals from our system would have fired?
+   - Signal strength at Day 3: GREEN / YELLOW / RED for each
+   - Recommended intervention at Day 3
+   - Estimated outcome if intervention happened at Day 3
+
+2. **DAY 4 DETECTION**
+   - Which additional signals fired?
+   - Cumulative signal strength
+   - Recommended intervention at Day 4
+   - Estimated outcome if intervention happened at Day 4
+
+3. **DAY 5 DETECTION**
+   - Full signal assessment
+   - By Day 5, was the sprint already lost?
+   - What could still be saved at Day 5?
+
+4. **SCORING THE SYSTEM**
+   - Did the early warning system detect the problem?
+   - How many days of warning did it provide?
+   - Were there false negatives (missed signals)?
+   - Were there signals we should add based on this audit?
+
+5. **LESSONS FOR SPRINT 48**
+   - What will I watch for differently?
+   - What's my Day 3 checklist now?
+   - What conversation will I have with David proactively before Sprint 48 starts?</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A detailed audit showing:</p>
+<p><strong>Day 3 signals:</strong></p>
+<ul>
+<li>Burndown deviation: 42 vs. 38.4 ideal = 9.4% deviation. YELLOW (approaching threshold).</li>
+<li>Dependency risk: David&#39;s competing priority mentioned. YELLOW.</li>
+<li>Cumulative: 2 YELLOW signals = warrants investigation.</li>
+<li><strong>Intervention at Day 3:</strong> Talk to David immediately. &quot;I heard you mention competing priorities. Help me understand the situation. What&#39;s your availability this sprint for our design stories?&quot; Then alert Raj: &quot;We may need to adjust scope if David&#39;s availability is reduced.&quot;</li>
+</ul>
+<p><strong>Day 5 signals:</strong></p>
+<ul>
+<li>Burndown deviation: 38 vs. 24 ideal = 58% deviation. RED.</li>
+<li>Blocker aging: 2 stories blocked &gt; 24 hours. RED.</li>
+<li>WIP imbalance: Work flowing to non-blocked stories, but blocked stories accumulating. YELLOW.</li>
+<li><strong>By Day 5, sprint goal was already at high risk.</strong> But 20-25 points could still be delivered with immediate scope renegotiation.</li>
+</ul>
+<p><strong>System score:</strong> The early warning system would have detected the problem at Day 3 (2 days earlier than the team actually acknowledged it at Day 7). That&#39;s 4 days of intervention time recovered.</p>
+<blockquote><p><strong>Signals to Watch For</strong></p>
+<ul>
+<li>Over-engineering the system (more signals isn&#39;t better -- 5 reliable ones beat 20 noisy ones)</li>
+<li>Alert fatigue (if everything is YELLOW, nothing is YELLOW)</li>
+<li>Confusing prediction with prevention (detecting a problem early doesn&#39;t fix it -- action does)</li>
+<li>Using the system to assign blame (&quot;the data showed you were behind on Day 3&quot;)</li>
+<li>Forgetting that people are the best sensors (a concerned look in the Daily Scrum beats any metric)</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="when-this-doesn-t-work">When This Doesn't Work</h2>
+<ul>
+<li><strong>&quot;I don&#39;t have daily data.&quot;</strong> Start with what you can observe in the Daily Scrum. Tone, blockers mentioned, and burndown are available to every SM. You don&#39;t need a tool -- you need attention.</li>
+<li><strong>&quot;The team thinks I&#39;m micromanaging.&quot;</strong> Frame it as protection, not surveillance. &quot;I&#39;m watching these signals so I can remove obstacles faster, not so I can track your progress.&quot; Share the playbook with the team -- transparency kills suspicion.</li>
+<li><strong>&quot;Signals fired but I couldn&#39;t get anyone to act.&quot;</strong> This is an escalation problem, not a detection problem. Go back to Module 2.2 (Impediment Management) and build your escalation muscle.</li>
+<li><strong>&quot;Too many false positives.&quot;</strong> Tune your thresholds. Start conservative (only RED triggers action), then tighten as you calibrate. Every team&#39;s normal variation is different.</li>
+<li><strong>&quot;My manager wants me to predict velocity exactly.&quot;</strong> Velocity is a range, not a number. Use the SPC from Module 4.1 to give confidence intervals. &quot;I&#39;m 68% confident we&#39;ll deliver 39-52 points&quot; is more honest and more useful than &quot;We&#39;ll do 48.&quot;</li>
+</ul>
+<hr>
+<h2 id="module-complete">Module Complete!</h2>
+<p>You now know how to:</p>
+<ul>
+<li>✅ Identify leading indicators from existing team data</li>
+<li>✅ Detect sprint problems 3-5 days before they surface</li>
+<li>✅ Build automated signal detection prompts</li>
+<li>✅ Avoid the correlation-causation trap</li>
+<li>✅ Design intervention playbooks with clear escalation paths</li>
+<li>✅ Audit your prediction system against real sprint data</li>
+</ul>
+<hr>
+<h2 id="next-steps">Next Steps</h2>
+<p>Continue to <strong>Module 4.3: Measuring &amp; Communicating SM Impact</strong></p>
+<hr>
+<h2 id="quick-reference">Quick Reference</h2>
+<h3 id="signal-inventory">Signal Inventory</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">List all data sources available. For each: what leading indicators can I extract?
+Rate: signal strength, false positive risk, collection difficulty.
+Top 5 early warning signals ranked by prediction strength + ease.</code></pre></div>
+<h3 id="sprint-failure-post-mortem">Sprint Failure Post-Mortem</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Work backwards from Sprint [X] failure. Day by day: what was visible?
+What could have been detected at Day 3? Day 5?
+Build mid-sprint health checklist: 10 yes/no questions.</code></pre></div>
+<h3 id="automated-detection-prompt">Automated Detection Prompt</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Scan [data source] for early warning signals.
+Threshold: [YELLOW at X, RED at Y].
+Output: Signal level + root cause hypothesis + recommended action.
+Include false positive guidance.</code></pre></div>
+<h3 id="correlation-check">Correlation Check</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">I see correlation between [A] and [B]. Before I act:
+Is this causation? What's the confounding variable?
+What's the danger of acting on this correlation?
+What additional data would confirm or deny?</code></pre></div>
+<h3 id="intervention-playbook">Intervention Playbook</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">For signal [X]: trigger condition, first response (4 hours),
+24-hour escalation, 48-hour escalation, measurement of success.
+Make it specific to my team: [names, dynamics, context].</code></pre></div>
+<h3 id="prediction-audit">Prediction Audit</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Apply early warning system retroactively to Sprint [X].
+Day by day: which signals fired? What was the signal strength?
+Score the system: detection speed, false negatives, gaps.</code></pre></div>
+<hr>
+<p><strong>Ready to prove your impact? Continue to Module 4.3!</strong></p>
+
+    </div>
+    <div class="audio-player audio-reflection" data-src="audio/module-4.2-reflection.mp3">
+      <div class="audio-avatar" style="border-color:#7a6a5a"><img src="alice-avatar.svg" alt="Alice"></div>
+      <div class="audio-body">
+        <div class="audio-label">&#9670; REFLECT + ACT</div>
+        <div class="audio-controls">
+          <button class="audio-play-btn">&#9654;</button>
+          <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
+          <span class="audio-time">0:00</span>
+        </div>
+        <div class="audio-desc">Listen after reading &middot; ~1 min</div>
+      </div>
+    </div>
+    <div class="mark-complete-section">
+      <button class="mark-complete-btn" data-module="4.2">Mark as Complete</button>
+    </div>
+    <div class="nav-footer"><a href="module-4.1.html" class="nav-btn prev">&larr; 4.1 Sprint Analytics &amp; KPI Dashboards</a><a href="course.html" class="nav-btn home">Home</a><a href="module-4.3.html" class="nav-btn next">4.3 Measuring &amp; Communicating SM Impact &rarr;</a></div><div class="keyboard-hint">&larr; &rarr; to navigate &middot; Esc for home</div>
+  
+    </div>
+  </div>
+  <footer class="site-footer">
+    COPILOT_FOR_AI-ENABLED_SCRUM_MASTERS &middot; V2.0 &middot; INTERNAL_TRAINING_MATERIAL
+  </footer>
+  <script>
+(function() {
+  // ─── Copy to Clipboard ───
+  document.querySelectorAll('.code-block-wrapper').forEach(function(wrapper) {
+    var btn = wrapper.querySelector('.copy-btn');
+    var pre = wrapper.querySelector('pre');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', function() {
+      var text = pre.textContent;
+      var pasteKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
+      var copiedMsg = 'Copied! ' + pasteKey + '+V to paste';
+      function showCopied() {
+        btn.textContent = copiedMsg;
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      }
+      navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+        // Fallback for file:// protocol
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied();
+      });
+    });
+  });
+
+  // ─── TOC Scroll Spy ───
+  var tocLinks = document.querySelectorAll('.toc-sidebar a');
+  if (tocLinks.length > 0) {
+    var headings = [];
+    tocLinks.forEach(function(link) {
+      var id = link.getAttribute('href');
+      if (id && id.startsWith('#')) {
+        var el = document.getElementById(id.slice(1));
+        if (el) headings.push({ el: el, link: link });
+      }
+    });
+    if (headings.length > 0) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(function(l) { l.classList.remove('active'); });
+            var match = headings.find(function(h) { return h.el === entry.target; });
+            if (match) match.link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -70% 0px' });
+      headings.forEach(function(h) { observer.observe(h.el); });
+    }
+  }
+
+  // ─── Reading Progress Bar ───
+  var progressBar = document.querySelector('.reading-progress');
+  if (progressBar) {
+    window.addEventListener('scroll', function() {
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(progress, 100) + '%';
+    });
+  }
+
+  // ─── Progress Tracking (localStorage) ───
+  var STORAGE_KEY = 'sm-course-progress';
+  function getProgress() {
+    try {
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return data.completedModules || [];
+    } catch(e) { return []; }
+  }
+  function saveProgress(modules) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ completedModules: modules }));
+    } catch(e) {}
+  }
+
+  // Mark Complete button
+  var markBtn = document.querySelector('.mark-complete-btn');
+  if (markBtn) {
+    var moduleId = markBtn.getAttribute('data-module');
+    var completed = getProgress();
+    if (completed.indexOf(moduleId) !== -1) {
+      markBtn.textContent = '\u2713 Completed';
+      markBtn.classList.add('completed');
+    }
+    markBtn.addEventListener('click', function() {
+      var list = getProgress();
+      if (list.indexOf(moduleId) === -1) {
+        list.push(moduleId);
+        saveProgress(list);
+        markBtn.textContent = '\u2713 Completed';
+        markBtn.classList.add('completed');
+      }
+    });
+  }
+
+  // Index page: show completion badges
+  document.querySelectorAll('.module-card').forEach(function(card) {
+    var mid = card.getAttribute('data-module');
+    if (mid && getProgress().indexOf(mid) !== -1) {
+      var badge = card.querySelector('.module-complete-badge');
+      if (badge) badge.style.display = 'inline';
+    }
+  });
+
+  // Index page: update progress stat
+  var progressStat = document.getElementById('progress-stat');
+  if (progressStat) {
+    var total = parseInt(progressStat.getAttribute('data-total') || '27');
+    var done = getProgress().length;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    progressStat.textContent = pct + '%';
+  }
+
+  // ─── Dark Mode ───
+  var darkBtn = document.querySelector('.dark-toggle');
+  if (darkBtn) {
+    var saved = localStorage.getItem('sm-course-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      darkBtn.textContent = '\u2600';
+    }
+    darkBtn.addEventListener('click', function() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('sm-course-theme', 'light');
+        darkBtn.textContent = '\u263E';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('sm-course-theme', 'dark');
+        darkBtn.textContent = '\u2600';
+      }
+    });
+  }
+
+  // ─── Keyboard Navigation ───
+  var prevLink = document.querySelector('.nav-btn.prev');
+  var nextLink = document.querySelector('.nav-btn.next');
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && prevLink) { prevLink.click(); }
+    else if (e.key === 'ArrowRight' && nextLink) { nextLink.click(); }
+    else if (e.key === 'Escape') {
+      var homeLink = document.querySelector('.header-brand');
+      if (homeLink) homeLink.click();
+    }
+  });
+
+  // ─── Audio Players ───
+  document.querySelectorAll('.audio-player').forEach(function(player) {
+    var src = player.getAttribute('data-src');
+    if (!src) return;
+    var btn = player.querySelector('.audio-play-btn');
+    var fill = player.querySelector('.audio-progress-fill');
+    var bar = player.querySelector('.audio-progress-bar');
+    var time = player.querySelector('.audio-time');
+    var audio = new Audio(src);
+    function fmt(s) {
+      var m = Math.floor(s / 60); var sec = Math.floor(s % 60);
+      return m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+    btn.addEventListener('click', function() {
+      if (audio.paused) { audio.play(); btn.textContent = '⏸'; }
+      else { audio.pause(); btn.textContent = '▶'; }
+    });
+    audio.addEventListener('timeupdate', function() {
+      if (!audio.duration) return;
+      fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+    });
+    audio.addEventListener('ended', function() { btn.textContent = '▶'; fill.style.width = '0%'; });
+    bar.addEventListener('click', function(e) {
+      if (!audio.duration) return;
+      audio.currentTime = (e.offsetX / bar.offsetWidth) * audio.duration;
+    });
+  });
+
+  // ─── Mobile Drawer ───
+  var menuBtn = document.querySelector('.mobile-menu-btn');
+  var overlay = document.querySelector('.mobile-drawer-overlay');
+  var drawer = document.querySelector('.mobile-drawer');
+  var closeBtn = document.querySelector('.mobile-drawer-close');
+  if (menuBtn && overlay && drawer) {
+    menuBtn.addEventListener('click', function() {
+      overlay.classList.add('open');
+      drawer.classList.add('open');
+    });
+    function closeDrawer() {
+      overlay.classList.remove('open');
+      drawer.classList.remove('open');
+    }
+    overlay.addEventListener('click', closeDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  }
+})();
+</script>
+  <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');</script>
+</body>
+</html>

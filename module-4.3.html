@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4.3: Measuring &amp; Communicating SM Impact - Copilot SM Course</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700;900&display=swap');
+
+:root {
+  --white: #ffffff;
+  --cream: #F0F0F0;
+  --cream-dark: #E5E5E5;
+  --cream-darker: #D0D0D0;
+  --warm-gray: #999999;
+  --warm-gray-dark: #666666;
+  --border: #000000;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #555555;
+  --accent-lime: #CCFF00;
+  --primary-olive: #4A554A;
+  --header-h: 60px;
+  --level-accent: #4A554A;
+  --level-accent-light: #E0E5E0;
+  --level-accent-dark: #2A352A;
+  --bg-primary: #ffffff;
+  --bg-secondary: #F0F0F0;
+  --bg-code: #0A0A0A;
+  --text-code: #CCFF00;
+  --border-color: #000000;
+  --grid-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="dark"] {
+  --white: #0A0A0A;
+  --cream: #141414;
+  --cream-dark: #1E1E1E;
+  --cream-darker: #0F0F0F;
+  --warm-gray: #3A3A3A;
+  --warm-gray-dark: #888888;
+  --border: #CCFF00;
+  --text-primary: #F0F0F0;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-code: #000000;
+  --text-code: #CCFF00;
+  --border-color: #CCFF00;
+  --grid-color: rgba(204,255,0,0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: var(--white);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', 'Impact', sans-serif; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ─── Reading Progress Bar ─── */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 6px; z-index: 200;
+  background: var(--accent-lime);
+  width: 0%;
+}
+
+/* ─── Header ─── */
+.site-header {
+  position: sticky; top: 6px; z-index: 100;
+  height: var(--header-h); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 4px solid var(--border);
+}
+.header-inner {
+  width: 100%; max-width: 1100px; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-brand {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+  font-weight: 400; color: var(--text-primary); text-decoration: none;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.header-right { display: flex; align-items: center; gap: 8px; }
+.header-home {
+  font-size: 0.8rem; color: var(--text-primary); text-decoration: none;
+  padding: 6px 14px; border: 2px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+}
+.header-home:hover { background: var(--text-primary); color: var(--white); }
+
+/* Dark Mode Toggle */
+.dark-toggle {
+  background: none; border: 2px solid var(--border);
+  padding: 5px 10px; cursor: pointer; font-size: 1rem;
+  color: var(--text-primary);
+}
+.dark-toggle:hover { background: var(--text-primary); color: var(--white); }
+
+/* Mobile Menu Toggle */
+.mobile-menu-btn {
+  display: none; background: none; border: 2px solid var(--border);
+  padding: 6px 10px; cursor: pointer;
+  font-size: 1.2rem; color: var(--text-primary);
+}
+
+/* ─── Mobile Nav Drawer ─── */
+.mobile-drawer-overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); z-index: 300;
+}
+.mobile-drawer-overlay.open { display: block; }
+.mobile-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  background: var(--white); z-index: 301; overflow-y: auto;
+  transform: translateX(100%); transition: transform 0.2s ease;
+  padding: 20px; border-left: 4px solid var(--border);
+}
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-close {
+  background: none; border: 2px solid var(--border); font-size: 0.85rem; cursor: pointer;
+  color: var(--text-primary); float: right; padding: 4px 10px;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.mobile-drawer-close:hover { background: var(--text-primary); color: var(--white); }
+.mobile-drawer h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em; margin: 16px 0 6px;
+  color: var(--text-muted);
+}
+.mobile-drawer a {
+  display: block; padding: 6px 8px; text-decoration: none;
+  color: var(--text-primary); font-size: 0.9rem; font-weight: 600;
+}
+.mobile-drawer a:hover { background: var(--text-primary); color: var(--white); }
+.mobile-drawer .level-color-dot {
+  display: inline-block; width: 8px; height: 8px;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ─── Layout ─── */
+.page-wrapper { display: flex; max-width: 1100px; margin: 0 auto; }
+.page-container {
+  max-width: 860px; flex: 1; min-width: 0;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 35px) 24px 80px;
+}
+
+/* ─── TOC Sidebar ─── */
+.toc-sidebar {
+  position: sticky; top: calc(var(--header-h) + 35px);
+  width: 220px; max-height: calc(100vh - var(--header-h) - 60px);
+  overflow-y: auto; padding: 0 16px 0 0; flex-shrink: 0;
+  align-self: flex-start; margin-top: calc(var(--header-h) + 35px);
+}
+.toc-sidebar h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.toc-sidebar a {
+  display: block; padding: 3px 0 3px 10px; text-decoration: none;
+  font-size: 0.8rem; color: var(--text-muted);
+  border-left: 3px solid transparent;
+  line-height: 1.4; font-weight: 600;
+}
+.toc-sidebar a:hover { color: var(--text-primary); background: var(--accent-lime); }
+.toc-sidebar a.active {
+  color: var(--text-primary); border-left-color: var(--accent-lime);
+  font-weight: 700; background: var(--cream);
+}
+.toc-sidebar a.toc-h3 { padding-left: 20px; font-size: 0.75rem; }
+
+/* Mobile TOC */
+.toc-mobile {
+  display: none; margin-bottom: 20px; background: var(--cream);
+  border: 2px solid var(--border); padding: 12px 16px;
+}
+.toc-mobile summary {
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; color: var(--text-primary); text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-mobile a {
+  display: block; padding: 4px 0; text-decoration: none;
+  font-size: 0.82rem; color: var(--text-muted); font-weight: 600;
+}
+.toc-mobile a:hover { color: var(--text-primary); }
+
+/* ─── Index Page ─── */
+.hero {
+  text-align: left; padding-bottom: 40px;
+  border-bottom: 4px solid var(--border); margin-bottom: 40px;
+}
+.hero h1 {
+  font-size: 4rem; letter-spacing: 0.02em; line-height: 0.95; margin-bottom: 16px;
+}
+.hero .subtitle {
+  font-size: 1.1rem; color: var(--text-secondary);
+  max-width: none; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-left: 4px solid var(--primary-olive); padding-left: 16px;
+}
+.hero .meta {
+  font-size: 0.85rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  margin-top: 16px;
+}
+.hero .meta span { margin: 0 6px; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 40px;
+}
+.stat-card {
+  background: var(--white); border: 4px solid var(--border);
+  padding: 18px 14px; text-align: center;
+}
+.stat-card .number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem; font-weight: 400;
+  color: var(--text-primary); line-height: 1;
+}
+.stat-card .label {
+  font-size: 0.7rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+  font-weight: 700;
+}
+.stat-card.progress-card .number { font-size: 1.8rem; }
+
+.level-section { margin-bottom: 32px; }
+.level-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 3px solid var(--border);
+}
+.level-badge {
+  color: var(--white); font-size: 0.7rem; font-weight: 900;
+  padding: 4px 10px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.level-header h3 {
+  font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0;
+  letter-spacing: 0.04em;
+}
+.level-header .level-desc {
+  color: var(--text-muted); font-size: 0.88rem; font-weight: 600;
+}
+
+.module-list { list-style: none; display: grid; gap: 6px; }
+.module-card {
+  display: flex; align-items: center;
+  background: var(--white); border: 2px solid var(--border);
+  padding: 12px 18px;
+  text-decoration: none; color: inherit;
+}
+.module-card:hover {
+  background: var(--text-primary); color: var(--white);
+}
+.module-card:hover .module-id { color: var(--accent-lime); }
+.module-card:hover .module-info .duration { color: var(--accent-lime); }
+.module-card:active { transform: translateY(1px); }
+.module-id {
+  font-weight: 700; color: var(--level-accent);
+  min-width: 2.8rem; font-size: 0.95rem;
+}
+.module-info { flex: 1; }
+.module-info .title { font-weight: 700; font-size: 0.95rem; }
+.module-info .duration { font-size: 0.78rem; color: var(--text-muted); }
+.module-arrow { color: var(--warm-gray); font-size: 1.2rem; margin-left: 8px; }
+.module-card:hover .module-arrow { color: var(--accent-lime); }
+.module-complete-badge {
+  color: #16a34a; font-size: 1.1rem; margin-left: 8px;
+}
+
+/* ─── Resource Section on Index ─── */
+.resources-section {
+  margin-top: 40px; padding-top: 32px;
+  border-top: 4px solid var(--border);
+}
+.resources-section > h3 {
+  font-size: 1.6rem; color: var(--text-primary); margin-bottom: 16px;
+}
+.resource-section-group { margin-bottom: 28px; }
+.resource-section-group > h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem;
+  font-weight: 400; color: var(--text-primary); margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.resource-category { margin-bottom: 16px; }
+.resource-category h5 {
+  font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem;
+  font-weight: 700; color: var(--text-muted);
+  margin-bottom: 6px; padding-left: 2px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px;
+}
+.resource-link {
+  display: block; background: var(--white);
+  border: 2px solid var(--border);
+  padding: 8px 14px; text-decoration: none;
+  color: var(--text-primary); font-size: 0.88rem; font-weight: 600;
+}
+.resource-link:hover {
+  background: var(--text-primary); color: var(--white);
+}
+
+/* ─── Module Pages ─── */
+.module-header {
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 4px solid var(--border);
+}
+.module-header .breadcrumb {
+  font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+}
+.module-header .breadcrumb a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent-lime);
+}
+.module-header .breadcrumb a:hover { background: var(--accent-lime); }
+
+.module-meta {
+  display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+}
+.meta-tag {
+  font-size: 0.75rem; padding: 3px 10px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.meta-tag.duration { background: var(--level-accent-light); color: var(--level-accent-dark); border: 2px solid var(--level-accent); }
+.meta-tag.level { background: var(--cream); color: var(--text-muted); border: 2px solid var(--border); }
+
+.objectives-list {
+  margin-top: 12px; padding: 12px 16px;
+  background: var(--cream); border: 2px solid var(--border);
+  border-left: 5px solid var(--level-accent);
+}
+.objectives-list h4 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.objectives-list ul { padding-left: 1.2rem; margin: 0; }
+.objectives-list li {
+  font-size: 0.88rem; color: var(--text-secondary);
+  margin: 2px 0; font-weight: 600;
+}
+
+/* ─── Markdown Content ─── */
+.content { background: var(--white); padding: 0; }
+
+.content h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; font-weight: 400;
+  color: var(--text-primary); margin: 2rem 0 1rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.content h1:first-child { margin-top: 0; }
+
+.content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; font-weight: 400;
+  color: var(--text-primary); margin: 2.5rem 0 0.75rem;
+  padding-bottom: 6px; border-bottom: 3px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem; font-weight: 400;
+  color: var(--text-primary); margin: 1.5rem 0 0.5rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text-primary); margin: 1.2rem 0 0.4rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.content p { margin: 0.75rem 0; color: var(--text-secondary); }
+
+.content ul, .content ol { margin: 0.75rem 0; padding-left: 1.5rem; }
+.content li { margin: 0.3rem 0; color: var(--text-secondary); }
+.content li p { margin: 0.25rem 0; }
+
+.content strong { color: var(--text-primary); }
+
+.content a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent-lime);
+}
+.content a:hover { background: var(--accent-lime); }
+
+/* Blockquote / Callout base */
+.content blockquote {
+  border-left: 5px solid var(--level-accent);
+  background: var(--cream); padding: 12px 18px;
+  margin: 1rem 0;
+}
+.content blockquote p { color: var(--text-secondary); margin: 0.25rem 0; }
+
+/* Callout variants */
+.callout { padding: 14px 18px; margin: 1rem 0; border-left: 5px solid; }
+.callout p { margin: 0.25rem 0; }
+.callout-icon { font-size: 1.1rem; margin-right: 6px; }
+
+.callout-tip { background: #f0fdf4; border-left-color: #16a34a; }
+.callout-tip p { color: #15803d; }
+[data-theme="dark"] .callout-tip { background: #0f2918; }
+
+.callout-warning { background: #fefce8; border-left-color: #ca8a04; }
+.callout-warning p { color: #854d0e; }
+[data-theme="dark"] .callout-warning { background: #2a2008; }
+
+.callout-reference { background: #eff6ff; border-left-color: #2563eb; }
+.callout-reference p { color: #1e40af; }
+[data-theme="dark"] .callout-reference { background: #0a1628; }
+
+.callout-try { background: #faf5ff; border-left-color: #9333ea; }
+.callout-try p { color: #6b21a8; }
+[data-theme="dark"] .callout-try { background: #1a0a28; }
+
+/* Dark mode exercise card readability fix (ISS-017) */
+[data-theme="dark"] .exercise-card { background: #1a1a1a; }
+[data-theme="dark"] .exercise-card .exercise-badge { background: #CCFF00; color: #000; }
+
+/* Code blocks with copy button */
+.content code {
+  background: var(--cream-dark); color: var(--text-primary);
+  padding: 2px 6px; border: 1px solid var(--border);
+  font-size: 0.87em; font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+.code-block-wrapper {
+  position: relative; margin: 1rem 0;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3);
+  color: #94a3b8; padding: 4px 10px;
+  font-size: 0.75rem; cursor: pointer; opacity: 0;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.code-block-wrapper:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--accent-lime); color: #000; border-color: var(--accent-lime); }
+.copy-btn.copied { color: var(--accent-lime); border-color: var(--accent-lime); }
+
+.content pre {
+  background: var(--bg-code); color: var(--text-code);
+  padding: 18px 20px; border: 2px solid var(--border);
+  overflow-x: auto; margin: 0;
+  font-size: 0.87rem; line-height: 1.55;
+}
+.content pre code {
+  background: none; color: inherit; padding: 0; font-size: inherit; border: none;
+}
+
+/* ─── Audio Players ─────────────────────────────────────────────────────── */
+.audio-player {
+  display: flex; flex-direction: row; gap: 0.85rem; align-items: center;
+  border: 1.5px solid var(--border); padding: 0.75rem 1rem;
+  margin: 1.25rem 0; font-family: 'Courier New', monospace;
+  background: var(--bg-secondary);
+}
+.audio-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--level-accent); overflow: hidden;
+}
+.audio-avatar img { width: 100%; height: 100%; display: block; }
+.audio-body { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; min-width: 0; }
+.audio-primer { border-color: var(--level-accent); }
+.audio-reflection { border-color: #7a6a5a; }
+.audio-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--level-accent); text-transform: uppercase;
+}
+.audio-reflection .audio-label { color: #9a8a7a; }
+.audio-controls { display: flex; align-items: center; gap: 0.75rem; }
+.audio-controls { display: flex; align-items: center; gap: 0.6rem; }
+.audio-play-btn {
+  background: var(--level-accent); color: #fff; border: none;
+  width: 1.85rem; height: 1.85rem; font-size: 0.8rem;
+  cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.audio-reflection .audio-play-btn { background: #7a6a5a; }
+.audio-play-btn:hover { opacity: 0.85; }
+.audio-progress-bar {
+  flex: 1; height: 3px; background: var(--border); cursor: pointer; position: relative;
+}
+.audio-progress-fill { height: 100%; width: 0%; background: var(--level-accent); transition: width 0.25s linear; }
+.audio-reflection .audio-progress-fill { background: #9a8a7a; }
+.audio-time { font-size: 0.7rem; color: var(--text-secondary); min-width: 2.8rem; text-align: right; }
+.audio-desc { font-size: 0.68rem; color: var(--text-secondary); letter-spacing: 0.04em; }
+
+/* Tables */
+.content table {
+  width: 100%; border-collapse: collapse;
+  margin: 1rem 0; font-size: 0.9rem;
+}
+.content th {
+  background: var(--cream); color: var(--text-primary);
+  font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+  text-align: left;
+  padding: 8px 12px; border-bottom: 3px solid var(--border);
+  font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.content td {
+  padding: 8px 12px; border-bottom: 2px solid var(--cream-darker);
+  color: var(--text-secondary);
+}
+.content tr:hover td { background: var(--accent-lime); color: var(--text-primary); }
+
+.content hr { border: none; border-top: 3px solid var(--border); margin: 2rem 0; }
+.content img { max-width: 100%; border: 2px solid var(--border); margin: 1rem 0; }
+
+/* Exercise Cards */
+.exercise-card {
+  background: var(--cream); border: 4px solid var(--border);
+  border-left: 5px solid var(--level-accent);
+  padding: 20px 24px; margin: 1.5rem 0;
+}
+.exercise-card .exercise-badge {
+  display: inline-block; background: var(--text-primary); color: var(--accent-lime);
+  font-size: 0.7rem; font-weight: 900; padding: 3px 10px;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* Collapsible sections */
+.content details {
+  margin: 0.75rem 0; border: 2px solid var(--border);
+}
+.content details summary {
+  padding: 10px 16px; cursor: pointer; font-weight: 700;
+  background: var(--cream); color: var(--text-primary);
+  font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.02em;
+}
+.content details summary:hover { background: var(--text-primary); color: var(--white); }
+.content details[open] summary { border-bottom: 2px solid var(--border); }
+.content details > :not(summary) { padding: 0 16px; }
+.content details > p { padding: 8px 16px; }
+
+/* ─── Mark Complete Button ─── */
+.mark-complete-section {
+  text-align: center; margin: 32px 0 16px;
+  padding: 20px; background: var(--cream); border: 2px solid var(--border);
+}
+.mark-complete-btn {
+  background: var(--text-primary); color: var(--white);
+  border: 2px solid var(--text-primary); padding: 12px 28px;
+  font-size: 0.85rem; font-weight: 900; cursor: pointer;
+  font-family: 'Source Sans 3', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.mark-complete-btn:hover { background: var(--accent-lime); color: var(--text-primary); border-color: var(--text-primary); }
+.mark-complete-btn:active { transform: translateY(1px); }
+.mark-complete-btn.completed {
+  background: #16a34a; border-color: #16a34a; color: white; cursor: default;
+}
+
+/* ─── Navigation Footer ─── */
+.nav-footer {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 32px;
+  padding-top: 20px; border-top: 4px solid var(--border);
+  gap: 12px;
+}
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px;
+  text-decoration: none; font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.nav-btn.prev {
+  color: var(--text-primary); background: var(--white);
+  border: 2px solid var(--border);
+}
+.nav-btn.prev:hover { background: var(--text-primary); color: var(--white); }
+.nav-btn.next {
+  color: var(--text-primary); background: var(--accent-lime);
+  border: 2px solid var(--text-primary); margin-left: auto;
+}
+.nav-btn.next:hover { background: var(--text-primary); color: var(--accent-lime); }
+.nav-btn.home {
+  color: var(--text-primary); background: var(--white);
+  border: 2px solid var(--border);
+}
+.nav-btn.home:hover { background: var(--text-primary); color: var(--white); }
+.nav-btn:active { transform: translateY(1px); }
+
+.keyboard-hint {
+  text-align: center; margin-top: 12px;
+  font-size: 0.75rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
+}
+
+/* ─── Footer ─── */
+.site-footer {
+  text-align: center; padding: 28px 24px;
+  color: var(--warm-gray); font-size: 0.78rem;
+  border-top: 4px solid var(--level-accent); margin-top: 48px;
+  background: var(--text-primary);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* ─── Landing Page ─── */
+.landing-hero {
+  padding: 60px 0 40px;
+  border-bottom: 4px solid var(--border);
+  margin-bottom: 0;
+}
+.landing-hero .system-tag {
+  display: inline-block; background: var(--accent-lime); color: #000;
+  padding: 4px 14px; font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.2em;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.landing-hero h1 {
+  font-size: 5rem; line-height: 0.9; margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+.landing-hero .tagline {
+  font-size: 1.15rem; color: var(--text-secondary);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  border-left: 4px solid var(--primary-olive); padding-left: 16px;
+  max-width: 600px; line-height: 1.5;
+}
+
+.landing-status-bar {
+  background: var(--text-primary); color: var(--white);
+  padding: 24px; margin-bottom: 0;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 20px;
+  border-bottom: 4px solid var(--primary-olive);
+}
+.landing-status-bar .status-group {
+  display: flex; align-items: center; gap: 24px;
+}
+.landing-status-bar .status-item {
+  display: flex; flex-direction: column;
+}
+.landing-status-bar .status-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--accent-lime); font-weight: 900;
+  text-transform: uppercase;
+}
+.landing-status-bar .status-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.04em;
+}
+.landing-status-bar .divider {
+  width: 1px; height: 40px; background: #333;
+}
+.landing-cta-btn {
+  display: inline-block; padding: 14px 32px;
+  background: var(--accent-lime); color: #000;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.85rem; font-weight: 900;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; border: 2px solid var(--accent-lime);
+}
+.landing-cta-btn:hover {
+  background: #fff; color: #000; border-color: #fff;
+}
+.landing-cta-btn:active { transform: translateY(1px); }
+
+.landing-section {
+  padding: 48px 0; border-bottom: 4px solid var(--border);
+}
+.landing-section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 3px solid var(--border); padding-bottom: 12px;
+  margin-bottom: 32px;
+}
+.landing-section-header h2 {
+  font-size: 2.4rem; border: none; padding: 0; margin: 0;
+}
+.landing-section-header .version-tag {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+.landing-outcomes {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.landing-outcome {
+  background: var(--white); border: 2px solid var(--border);
+  padding: 24px;
+}
+.landing-outcome .outcome-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem; color: var(--cream-darker);
+  line-height: 1; margin-bottom: 8px;
+  opacity: 0.4;
+}
+.landing-outcome h3 {
+  font-size: 1.1rem; margin-bottom: 8px;
+  border: none; letter-spacing: 0.04em;
+}
+.landing-outcome p {
+  font-size: 0.88rem; color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.landing-levels {
+  display: grid; gap: 12px;
+}
+.landing-level {
+  display: flex; align-items: stretch;
+  border: 2px solid var(--border); background: var(--white);
+  overflow: hidden;
+}
+.landing-level .level-num {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 80px; padding: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; color: #fff; letter-spacing: 0.04em;
+}
+.landing-level .level-body {
+  flex: 1; padding: 20px 24px;
+  border-left: 4px solid var(--border);
+}
+.landing-level .level-body h3 {
+  font-size: 1.1rem; margin: 0 0 4px; border: none;
+}
+.landing-level .level-body p {
+  font-size: 0.85rem; color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+.landing-level .level-body .module-count {
+  font-size: 0.72rem; color: var(--text-muted);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.landing-audience {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.landing-audience-card {
+  border: 2px solid var(--border); padding: 24px;
+  background: var(--white);
+}
+.landing-audience-card h3 {
+  font-size: 1rem; margin-bottom: 12px; border: none;
+}
+.landing-audience-card ul {
+  list-style: none; padding: 0;
+}
+.landing-audience-card li {
+  padding: 4px 0; font-size: 0.88rem;
+  color: var(--text-secondary); font-weight: 600;
+  border-bottom: 1px solid var(--cream-darker);
+}
+.landing-audience-card li:last-child { border-bottom: none; }
+.landing-audience-card li::before {
+  content: '//'; margin-right: 8px;
+  color: var(--accent-lime); font-weight: 900;
+}
+
+.landing-bottom-cta {
+  padding: 48px 0; text-align: center;
+  border-bottom: 4px solid var(--border);
+}
+.landing-bottom-cta h2 {
+  font-size: 3rem; margin-bottom: 16px;
+  border: none; padding: 0;
+}
+.landing-bottom-cta p {
+  color: var(--text-secondary); font-size: 1rem;
+  font-weight: 600; margin-bottom: 28px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .landing-hero h1 { font-size: 2.8rem; }
+  .landing-status-bar { flex-direction: column; align-items: flex-start; }
+  .landing-status-bar .divider { width: 100%; height: 1px; }
+  .landing-audience { grid-template-columns: 1fr; }
+  .landing-section-header h2 { font-size: 1.8rem; }
+  .landing-outcomes { grid-template-columns: 1fr; }
+  .landing-level .level-num { min-width: 60px; font-size: 1.5rem; }
+}
+
+/* ─── Print ─── */
+@media print {
+  .site-header, .nav-footer, .site-footer, .toc-sidebar, .toc-mobile,
+  .copy-btn, .reading-progress, .mark-complete-section, .keyboard-hint,
+  .dark-toggle, .mobile-menu-btn, .mobile-drawer-overlay { display: none !important; }
+  .content { padding: 0; }
+  .page-container { max-width: 100%; padding: 0; }
+  .page-wrapper { display: block; }
+  body { font-size: 12pt; background-image: none; }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .toc-sidebar { display: none; }
+  .toc-mobile { display: block; }
+}
+
+@media (max-width: 768px) {
+  .page-container { padding: calc(var(--header-h) + 20px) 16px 60px; }
+  .hero h1 { font-size: 2.4rem; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .header-inner { padding: 0 16px; }
+  .nav-footer { flex-wrap: wrap; }
+  .mobile-menu-btn { display: block; }
+}
+</style>
+  <style>:root{--level-accent:#2E4A1E;--level-accent-light:#C4D4B8;--level-accent-dark:#1A3010;}</style>
+</head>
+<body>
+  <div class="reading-progress"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-brand">COPILOT_SM_COURSE</a>
+      <div class="header-right">
+        <a href="course.html" class="header-home">COURSE_HOME</a>
+        <button class="dark-toggle" aria-label="Toggle dark mode">&#9790;</button>
+        <button class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-drawer-overlay"></div>
+  <div class="mobile-drawer"><button class="mobile-drawer-close">[CLOSE]</button>
+<h4 style="margin-top:0">Course Modules</h4><h4><span class="level-color-dot" style="background:#2D6B5E"></span>Level 1: Foundation</h4><a href="module-1.1.html">1.1 Welcome to Microsoft Copilot</a><a href="module-1.2.html">1.2 Setting Up Your Workspace</a><a href="module-1.3.html">1.3 Your First Scrum Master Tasks</a><a href="module-1.4.html">1.4 Researcher &amp; Analyst Agents</a><a href="module-1.5.html">1.5 Persona Prompting</a><a href="module-1.6.html">1.6 Building Context with Memory</a><a href="module-1.7.html">1.7 Copilot Across M365 Apps</a><a href="module-1.8.html">1.8 Copilot in Microsoft Teams</a><a href="module-1.9.html">1.9 Copilot in Outlook</a><a href="module-1.10.html">1.10 SharePoint &amp; Collaboration</a><h4><span class="level-color-dot" style="background:#1E3A6E"></span>Level 2: Advanced SM Workflows</h4><a href="module-2.1.html">2.1 Facilitating Ceremonies with Copilot</a><a href="module-2.2.html">2.2 Impediment Management &amp; Resolution</a><a href="module-2.3.html">2.3 Team Health &amp; Continuous Improvement</a><a href="module-2.4.html">2.4 Responsible AI &amp; Data Governance</a><a href="module-2.5.html">2.5 Advanced Prompt Engineering for SMs</a><a href="module-2.6.html">2.6 Conflict Resolution &amp; Difficult Conversations</a><h4><span class="level-color-dot" style="background:#B8860B"></span>Level 3: Team Visuals</h4><a href="module-3.1.html">3.1 Image Generation Basics</a><a href="module-3.2.html">3.2 Scrum Master Visuals</a><h4><span class="level-color-dot" style="background:#2E4A1E"></span>Level 4: Data-Driven Scrum Mastery</h4><a href="module-4.1.html">4.1 Sprint Analytics &amp; KPI Dashboards</a><a href="module-4.2.html">4.2 Predictive Intelligence &amp; Early Warning Systems</a><a href="module-4.3.html">4.3 Measuring &amp; Communicating SM Impact</a><h4><span class="level-color-dot" style="background:#4B0082"></span>Level 5: Scaling &amp; Organizational Impact</h4><a href="module-5.1.html">5.1 The Many Hats — Role Fluency at Scale</a><a href="module-5.2.html">5.2 Multi-Team Coordination &amp; Program Support</a><a href="module-5.3.html">5.3 Organizational Change &amp; Executive Influence</a><h4><span class="level-color-dot" style="background:#007C8A"></span>Level 6: AI-Native SM Mastery</h4><a href="module-6.1.html">6.1 AI Agents &amp; Workflow Automation</a><a href="module-6.2.html">6.2 AI as Coaching Partner &amp; Practice Simulator</a><a href="module-6.3.html">6.3 Building Your AI-Augmented SM Practice</a><h4>Resources</h4><a href="course.html#resources">View All Resources</a></div>
+  <div class="page-wrapper">
+    <nav class="toc-sidebar"><h4>On This Page</h4>
+<a href="#what-you-ll-learn">What You'll Learn</a>
+<a href="#introduction-the-invisible-role-problem">Introduction: The Invisible Role Problem</a>
+<a href="#exercise-1-sm-value-chain-basic">Exercise 1: SM Value Chain (Basic)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-2-before-after-portfolio-basic">Exercise 2: Before/After Portfolio (Basic)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-3-why-do-we-need-an-sm-intermediate">Exercise 3: &quot;Why Do We Need an SM?&quot; (Intermediate)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-4-roi-calculation-intermediate">Exercise 4: ROI Calculation (Intermediate)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-5-quarterly-effectiveness-review-advanced">Exercise 5: Quarterly Effectiveness Review (Advanced)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#exercise-6-executive-communication-advanced">Exercise 6: Executive Communication (Advanced)</a>
+<a href="#what-you-should-see" class="toc-h3">What You Should See</a>
+<a href="#when-this-doesn-t-work">When This Doesn't Work</a>
+<a href="#module-complete">Module Complete!</a>
+<a href="#next-steps">Next Steps</a>
+<a href="#quick-reference">Quick Reference</a>
+<a href="#sm-value-chain" class="toc-h3">SM Value Chain</a>
+<a href="#impact-portfolio" class="toc-h3">Impact Portfolio</a>
+<a href="#why-do-we-need-an-sm-response" class="toc-h3">&quot;Why Do We Need an SM?&quot; Response</a>
+<a href="#roi-calculation" class="toc-h3">ROI Calculation</a>
+<a href="#quarterly-self-assessment" class="toc-h3">Quarterly Self-Assessment</a>
+<a href="#executive-update" class="toc-h3">Executive Update</a>
+</nav>
+    <div class="page-container">
+      
+    <div class="module-header">
+      <div class="breadcrumb">
+        <a href="course.html">COURSE_HOME</a> // LEVEL_4: Data-Driven Scrum Mastery // MODULE_4.3
+      </div>
+      <div class="module-meta">
+        <span class="meta-tag duration">30 min</span>
+        <span class="meta-tag level" style="border:1px solid #2E4A1E; color:#2E4A1E">Level 4: Data-Driven Scrum Mastery</span>
+      </div>
+      
+    <div class="objectives-list">
+      <h4>Learning Objectives</h4>
+      <ul><li>Quantify SM contribution to team and org outcomes</li><li>Build a personal impact portfolio with evidence</li><li>Communicate SM value to non-agile executives</li><li>Design quarterly SM effectiveness reviews</li></ul>
+    </div>
+    </div>
+    <div class="audio-player audio-primer" data-src="audio/module-4.3-primer.mp3">
+      <div class="audio-avatar"><img src="narrator-avatar.svg" alt="Narrator"></div>
+      <div class="audio-body">
+        <div class="audio-label">&#9670; BEFORE YOU BEGIN</div>
+        <div class="audio-controls">
+          <button class="audio-play-btn">&#9654;</button>
+          <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
+          <span class="audio-time">0:00</span>
+        </div>
+        <div class="audio-desc">Listen before reading &middot; ~2 min</div>
+      </div>
+    </div>
+    <details class="toc-mobile"><summary>On This Page</summary>
+<a href="#what-you-ll-learn">What You'll Learn</a>
+<a href="#introduction-the-invisible-role-problem">Introduction: The Invisible Role Problem</a>
+<a href="#exercise-1-sm-value-chain-basic">Exercise 1: SM Value Chain (Basic)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-2-before-after-portfolio-basic">Exercise 2: Before/After Portfolio (Basic)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-3-why-do-we-need-an-sm-intermediate">Exercise 3: &quot;Why Do We Need an SM?&quot; (Intermediate)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-4-roi-calculation-intermediate">Exercise 4: ROI Calculation (Intermediate)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-5-quarterly-effectiveness-review-advanced">Exercise 5: Quarterly Effectiveness Review (Advanced)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#exercise-6-executive-communication-advanced">Exercise 6: Executive Communication (Advanced)</a>
+<a href="#what-you-should-see">What You Should See</a>
+<a href="#when-this-doesn-t-work">When This Doesn't Work</a>
+<a href="#module-complete">Module Complete!</a>
+<a href="#next-steps">Next Steps</a>
+<a href="#quick-reference">Quick Reference</a>
+<a href="#sm-value-chain">SM Value Chain</a>
+<a href="#impact-portfolio">Impact Portfolio</a>
+<a href="#why-do-we-need-an-sm-response">&quot;Why Do We Need an SM?&quot; Response</a>
+<a href="#roi-calculation">ROI Calculation</a>
+<a href="#quarterly-self-assessment">Quarterly Self-Assessment</a>
+<a href="#executive-update">Executive Update</a>
+</details>
+    <div class="content">
+      <h1 id="module-4-3-measuring-communicating-sm-impact">Module 4.3: Measuring & Communicating SM Impact</h1>
+<p><strong>Duration:</strong> 30 minutes
+<strong>Prerequisites:</strong> Module 4.1 completed</p>
+<hr>
+<h2 id="what-you-ll-learn">What You'll Learn</h2>
+<p>By the end of this module, you will:</p>
+<ol>
+<li>Quantify SM contribution to team and organizational outcomes</li>
+<li>Build a personal impact portfolio with before/after evidence</li>
+<li>Communicate SM value to executives who think &quot;SMs just run meetings&quot;</li>
+<li>Design a quarterly SM effectiveness review</li>
+<li>Connect SM activities to business outcomes</li>
+</ol>
+<hr>
+<h2 id="introduction-the-invisible-role-problem">Introduction: The Invisible Role Problem</h2>
+<p>Here&#39;s the uncomfortable truth: most organizations can&#39;t tell the difference between a great Scrum Master and no Scrum Master at all. Not because there&#39;s no difference -- but because SMs rarely make their impact visible.</p>
+<p>You facilitate retros, but do you track what happens because of those retros? You remove blockers, but do you quantify the time saved? You coach team members, but do you measure the behavioral change?</p>
+<p>The Velocity Squad&#39;s data tells a story of SM impact -- if you know how to extract it. This module teaches you to build an evidence-based case for the value you create every sprint.</p>
+<hr>
+<h2 id="exercise-1-sm-value-chain-basic">Exercise 1: SM Value Chain (Basic)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Every SM activity creates a chain of downstream effects. Most SMs only see the first link. Let&#39;s map the full chain.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me map the SM Value Chain for my work with the Velocity Squad (7-person team, Sprint 47, AKX project at Accenture).
+
+For each SM activity below, trace the chain from activity to business outcome:
+
+ACTIVITY 1: Facilitating better retrospectives
+[SM activity] → [immediate effect] → [team behavior change] → [delivery impact] → [business outcome]
+
+ACTIVITY 2: Removing impediments (especially the David/UX capacity issue)
+[SM activity] → [immediate effect] → [team behavior change] → [delivery impact] → [business outcome]
+
+ACTIVITY 3: Coaching Marcus (junior dev) on speaking up
+[SM activity] → [immediate effect] → [team behavior change] → [delivery impact] → [business outcome]
+
+ACTIVITY 4: Protecting the team from scope creep
+[SM activity] → [immediate effect] → [team behavior change] → [delivery impact] → [business outcome]
+
+ACTIVITY 5: Improving standup effectiveness (reduced from 20 min to 12 min)
+[SM activity] → [immediate effect] → [team behavior change] → [delivery impact] → [business outcome]
+
+ACTIVITY 6: Supporting Priya's inclusion (remote team member in Bangalore)
+[SM activity] → [immediate effect] → [team behavior change] → [delivery impact] → [business outcome]
+
+For each chain:
+- Be specific (use Velocity Squad data where possible)
+- Quantify where you can
+- Identify which links are measurable vs. inferred
+- Note the time lag between activity and outcome
+
+Then: which 3 value chains are MOST compelling to an executive like Jennifer Walsh (VP)?</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Copilot will trace chains like:</p>
+<p><strong>Better retros</strong> -&gt; Team identified design dependency pattern -&gt; Started planning design 1 sprint ahead -&gt; Carryover rate dropped from 3 stories to 1 -&gt; Sprint goal achievement improved from 50% (Sprint 44) to 80% (Sprint 47) -&gt; More predictable delivery for stakeholders -&gt; Higher confidence in roadmap commitments.</p>
+<p><strong>Standup reduction</strong> -&gt; 8 minutes saved per day x 7 people -&gt; 56 person-minutes/day -&gt; 4.7 person-hours/week -&gt; 122 person-hours/year -&gt; At blended rate, ~$9,000/year in recovered capacity -&gt; Plus: better team energy, less meeting fatigue.</p>
+<p>The 3 most executive-compelling chains will focus on: delivery predictability (reduces business risk), impediment resolution speed (protects timeline commitments), and capacity recovery (quantifiable dollar value).</p>
+<hr>
+<h2 id="exercise-2-before-after-portfolio-basic">Exercise 2: Before/After Portfolio (Basic)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Build a &quot;3-month impact&quot; document showing measurable change. This is your evidence.</p>
+<p><strong>Reference <a href="resource-impact-portfolio.html"><code>sample-files/sm-impact/impact-portfolio-template.md</code></a>:</strong></p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me build a 3-month SM Impact Portfolio for the Velocity Squad using data from Sprints 40-47.
+
+FORMAT: Before/After comparison with data evidence.
+
+SECTION 1: DELIVERY METRICS
+| Metric | "Before" (Sprints 40-43 avg) | "After" (Sprints 44-47 avg) | Change | SM Contribution |
+|--------|------------------------------|------------------------------|--------|-----------------|
+
+Include:
+- Velocity stability (standard deviation)
+- Sprint goal achievement %
+- Carryover rate
+- Cycle time
+
+VELOCITY DATA:
+Sprint 40=48, 41=52, 42=45, 43=38, 44=35, 45=42, 46=55, 47=48
+
+SPRINT GOAL ACHIEVEMENT:
+Sprint 40=90%, 41=85%, 42=80%, 43=60%, 44=50%, 45=75%, 46=95%, 47=80%
+
+SECTION 2: TEAM HEALTH METRICS
+- Psychological safety trend
+- Sustainable pace trend
+- Collaboration score
+- Before/after specific SM interventions
+
+SECTION 3: PROCESS IMPROVEMENTS
+- Standup duration: 20 min → 12 min (Sprint 42 intervention)
+- Retro action completion: 30% → 70%
+- Impediment resolution time: 5.3 days → 3.1 days
+- Refinement quality: stories entering sprint without AC dropped from 25% to 8%
+
+SECTION 4: QUALITATIVE WINS
+- Priya inclusion improvements
+- Marcus coaching progress
+- Design dependency mitigation strategy
+- Jennifer Walsh relationship (escalation effectiveness)
+
+For each item:
+- State the fact with data
+- Explain the SM's specific contribution (what did I DO?)
+- Note: correlation vs. causation honestly (don't overclaim)
+
+Make this document professional enough to share with my manager or use in a performance review.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A structured portfolio document showing:</p>
+<p><strong>Delivery improvements:</strong> Velocity standard deviation reduced (team is more predictable, even if average velocity hasn&#39;t changed dramatically). Sprint goal achievement recovering after Sprint 44 dip. Carryover rate declining.</p>
+<p><strong>Honest attribution:</strong> &quot;Sprint goal achievement improved from 50% (Sprint 44) to 80% (Sprint 47). SM contribution: Facilitated retro that identified design dependency pattern, coached PO on sprint planning capacity, escalated UX capacity to Jennifer Walsh. Note: The team&#39;s own adaptation was the primary driver. The SM role was to create the conditions for that adaptation.&quot;</p>
+<p>The portfolio will distinguish between &quot;I did this&quot; and &quot;this happened while I was SM&quot; -- credibility comes from honesty, not overclaiming.</p>
+<hr>
+<h2 id="exercise-3-why-do-we-need-an-sm-intermediate">Exercise 3: "Why Do We Need an SM?" (Intermediate)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>The question every SM dreads. Jennifer Walsh asks it in a 1:1. Here&#39;s how to answer with data, not defensiveness.</p>
+<p><strong>Reference <a href="resource-executive-update.html"><code>sample-files/sm-impact/executive-update-template.md</code></a>:</strong></p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Jennifer Walsh (VP Internal Digital Products at Accenture) asks me in our 1:1:
+"Help me understand -- what exactly does a Scrum Master do that the team can't do themselves? I'm getting pressure from finance to justify every role."
+
+This is NOT hostile -- she genuinely wants ammunition to defend the role to her leadership.
+
+Help me construct a data-driven response.
+
+CONTEXT:
+- I'm SM for the Velocity Squad (7 people, AKX project)
+- Jennifer has 4 teams, only 2 have dedicated SMs
+- The 2 teams without SMs have higher carryover and lower sprint goal achievement (she's mentioned this)
+
+MY DATA (Sprints 40-47):
+- Impediments resolved: 23 (average 3.1 days to resolve, down from 5.3)
+- Sprint goal achievement: Recovered from 50% to 80% after Sprint 44 crisis
+- Standup efficiency: Saved 122 person-hours/year
+- Escalation to Jennifer: Design capacity issue (she got data she needed for Design leadership)
+- Team health: Identified burnout risk before it became attrition
+
+CONSTRUCT MY ANSWER:
+
+1. **THE 60-SECOND VERSION**
+   - For the hallway conversation
+   - 3 sentences max
+   - Lead with business impact, not activities
+
+2. **THE 5-MINUTE VERSION**
+   - For the 1:1
+   - Data-backed
+   - Specific examples from Velocity Squad
+   - Compare with her teams that don't have SMs (tactfully)
+
+3. **THE "LEAVE BEHIND" DOCUMENT**
+   - One page she can share with finance
+   - ROI framing
+   - Zero agile jargon
+   - Business language only
+
+RULES:
+- Never say "I facilitate meetings" (that's what they think we do)
+- Never be defensive
+- Frame as business value, not role justification
+- Be honest about what an SM CAN'T do
+- Acknowledge that a GREAT team might not need a full-time SM forever (maturity model)</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>Three responses at different depths:</p>
+<p><strong>60-second version:</strong> &quot;I protect delivery predictability and team capacity. Last quarter, I identified a resource constraint that was costing us 15% of our output, resolved 23 blockers averaging 3 days each, and recovered 122 hours of meeting time. The teams without SMs are spending that time themselves -- which means your senior developers are doing SM work instead of building product.&quot;</p>
+<p><strong>5-minute version:</strong> Includes the Sprint 44 recovery story, the design capacity escalation (which Jennifer directly benefited from), and the before/after metrics. Tactful comparison: &quot;I noticed your teams without SMs have higher carryover. That&#39;s not because those teams are worse -- it&#39;s because nobody is watching the system-level patterns. Developers see their stories. SMs see the flow.&quot;</p>
+<p><strong>Leave-behind document:</strong> Formatted as an ROI summary. &quot;SM cost: 1 FTE. Value delivered: 122 hours recovered ($9K), 23 impediments resolved (estimated 15+ days of developer time saved, ~$25K), sprint predictability improved (reduced stakeholder re-planning).&quot;</p>
+<hr>
+<h2 id="exercise-4-roi-calculation-intermediate">Exercise 4: ROI Calculation (Intermediate)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Let&#39;s get specific about the dollar value of SM interventions.</p>
+<p><strong>Reference <a href="resource-roi-calculator.html"><code>sample-files/sm-impact/roi-calculator-template.md</code></a>:</strong></p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me calculate the ROI of my Scrum Master interventions for the Velocity Squad over the last quarter (Sprints 40-47, approximately 4 months).
+
+INTERVENTION 1: STANDUP OPTIMIZATION
+- Before: 20 minutes average, 7 people, daily
+- After: 12 minutes average, 7 people, daily
+- Savings: 8 min x 7 people x 5 days/week x 26 weeks = 7,280 person-minutes = ~121 person-hours
+- Blended hourly rate (Accenture consultant): ~$75/hour
+- Dollar value: ~$9,100
+
+INTERVENTION 2: IMPEDIMENT RESOLUTION ACCELERATION
+- Before: Average 5.3 days to resolve, 23 impediments per quarter
+- After: Average 3.1 days to resolve
+- Savings: 2.2 days x 23 impediments = 50.6 blocked-person-days recovered
+- Assume 1.5 people blocked per impediment on average
+- Dollar value: 50.6 x 1.5 x 8 hours x $75 = ~$45,540
+
+INTERVENTION 3: SPRINT GOAL RECOVERY
+- Sprint 44 achievement: 50% (crisis sprint)
+- Sprint 47 achievement: 80% (recovered)
+- Value of predictable delivery: reduced stakeholder re-planning, downstream team coordination
+- Harder to quantify -- help me estimate this
+
+INTERVENTION 4: ATTRITION PREVENTION
+- Identified Priya and Lisa burnout risk early
+- Cost of replacing one senior developer: ~$50K-$100K (recruiting, onboarding, lost productivity)
+- If SM intervention prevented even one departure: $50K-$100K saved
+- Conservative claim: reduced attrition RISK, not prevented specific departure
+
+NOW CALCULATE:
+
+1. **TOTAL QUANTIFIABLE VALUE** (interventions 1-2)
+2. **ESTIMATED VALUE** (intervention 3, with assumptions stated)
+3. **RISK-ADJUSTED VALUE** (intervention 4, probabilistic)
+4. **SM COST** (1 FTE for 4 months at loaded rate)
+5. **NET ROI**
+
+IMPORTANT:
+- Be conservative in estimates
+- State every assumption
+- Don't overclaim -- an honest estimate beats an inflated one
+- Show which numbers are solid vs. estimated vs. speculative
+- Note: this is a MODEL for discussion, not an accounting document
+
+Format for executive presentation.</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A structured ROI calculation:</p>
+<p><strong>Quantifiable value:</strong> ~$54,640 (standup savings + impediment resolution)
+<strong>Estimated value:</strong> ~$15,000-$25,000 (delivery predictability, reduced re-planning)
+<strong>Risk-adjusted value:</strong> ~$10,000-$20,000 (attrition risk reduction at 10-20% probability weighting)</p>
+<p><strong>Total estimated value:</strong> $79,640 - $99,640
+<strong>SM cost (4 months, loaded):</strong> ~$50,000-$60,000
+<strong>Net ROI:</strong> 33% - 99%</p>
+<p>With clear caveats: &quot;The impediment resolution savings assume blocked developers have zero productive alternative work, which overstates the impact. A conservative 50% haircut still yields $22,770. The attrition prevention is the most speculative number -- I include it to illustrate the asymmetric risk, not to claim credit for preventing something that may not have happened.&quot;</p>
+<hr>
+<h2 id="exercise-5-quarterly-effectiveness-review-advanced">Exercise 5: Quarterly Effectiveness Review (Advanced)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Build a self-assessment framework that holds you accountable with leading indicators, not just outcomes.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Help me design a Quarterly SM Effectiveness Review for myself as Scrum Master of the Velocity Squad.
+
+This should be a self-assessment framework I run every quarter to evaluate my own impact and identify growth areas.
+
+SECTION 1: DELIVERY IMPACT (Did the team deliver better because of me?)
+- Sprint goal achievement trend
+- Velocity stability (standard deviation)
+- Carryover rate trend
+- Cycle time trend
+- How to separate "SM impact" from "team maturity" and "external factors"
+
+SECTION 2: TEAM HEALTH IMPACT (Is the team healthier because of me?)
+- Health survey trends
+- Psychological safety indicators
+- Sustainable pace evidence
+- Individual growth (Marcus's speaking up, Priya's inclusion)
+- Retention (no one left)
+
+SECTION 3: PROCESS IMPROVEMENT (Are our processes better?)
+- Ceremony effectiveness ratings
+- Impediment resolution speed trend
+- Retro action completion rate
+- New practices adopted and sustained
+
+SECTION 4: STAKEHOLDER VALUE (Am I making leadership's job easier?)
+- Jennifer Walsh's feedback
+- Raj Patel's (PO) satisfaction
+- Escalation effectiveness (raised the right issues, got results)
+- Communication quality
+
+SECTION 5: LEADING INDICATORS OF SM EFFECTIVENESS
+- Team asking me for help less (they're self-organizing)
+- Team running ceremonies without me occasionally
+- Team members coaching each other
+- Retro actions proposed by team, not SM
+- Team pushing back on scope creep themselves
+
+SECTION 6: HONEST GAPS
+- Where did I fail this quarter?
+- What should I have caught earlier?
+- What conversation did I avoid?
+- Where am I a bottleneck?
+
+SECTION 7: GROWTH PLAN
+- Top 3 skills to develop next quarter
+- Specific actions and deadlines
+- How I'll measure progress
+
+Create the complete self-assessment with:
+- Rating scale for each item (1-5 with descriptions)
+- Data sources to reference
+- Questions to ask myself
+- Red flags that indicate I'm not being honest in self-assessment</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A comprehensive self-assessment framework with items like:</p>
+<p><strong>Section 5 (Leading Indicators)</strong> is the most important -- it measures whether the SM is making the team MORE self-sufficient, not more dependent:</p>
+<ul>
+<li>&quot;Did the team run at least one ceremony without me this quarter?&quot; (If no, I may be creating dependency)</li>
+<li>&quot;Are retro actions increasingly team-proposed rather than SM-proposed?&quot; (Target: &gt;70% team-initiated)</li>
+<li>&quot;When was the last time someone resolved a blocker without asking for my help?&quot; (More frequent = healthier)</li>
+</ul>
+<p><strong>Section 6 (Honest Gaps)</strong> red flags:</p>
+<ul>
+<li>&quot;If every answer in Section 6 is mild, I&#39;m not being honest. Discomfort here means I&#39;m being real.&quot;</li>
+<li>&quot;Ask a trusted team member to review Section 6 before finalizing.&quot;</li>
+</ul>
+<hr>
+<h2 id="exercise-6-executive-communication-advanced">Exercise 6: Executive Communication (Advanced)</h2>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Write a quarterly update for Jennifer Walsh. Zero agile jargon. Pure business outcomes.</p>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Write a quarterly update email from me (Scrum Master) to Jennifer Walsh (VP Internal Digital Products, Accenture).
+
+CONTEXT:
+- This covers Sprints 40-47 (approximately Q4)
+- Jennifer has 4 product teams, I support the Velocity Squad (AKX project)
+- She's been supportive but is under pressure from finance to justify headcount
+- She's not an agile expert -- she speaks business outcomes
+- She recently asked me to provide data for the design capacity case
+
+TONE RULES:
+- Zero agile jargon (no "velocity," "sprint goal," "impediments," "ceremonies")
+- Business language only
+- Confident but not arrogant
+- Data-backed, not opinion-based
+- Under 250 words for the email body
+
+DATA TO INCLUDE:
+- Team delivery improved: predictability up from 60% to 80% (translate to business terms)
+- Resource constraint identified and escalated: design capacity issue, data provided to Jennifer
+- Operational efficiency: 121 hours/year recovered through meeting optimization
+- Team stability: No attrition despite industry-wide turnover pressures
+- Risk identified early: Burnout signals in 2 team members, addressed proactively
+
+DO NOT INCLUDE:
+- Agile terminology
+- Requests for anything (this is an update, not an ask)
+- Excuses for the Sprint 44 dip
+- Anything that sounds like role justification
+
+ALSO GENERATE:
+1. **Subject line** (compelling, specific)
+2. **3 bullet executive summary** at the top
+3. **250-word body**
+4. **One forward-looking statement** about next quarter
+5. **Attachment description** (what I'd attach as a one-pager if she wants to dig deeper)</code></pre></div>
+<h3 id="what-you-should-see">What You Should See</h3>
+<p>A polished executive communication like:</p>
+<p><strong>Subject:</strong> AKX Team Q4 Update: Delivery Reliability at 80%, 121 Hours Recovered</p>
+<p><strong>Executive Summary:</strong></p>
+<ul>
+<li>Delivery reliability improved from 60% to 80% after addressing a resource constraint you helped escalate</li>
+<li>Meeting optimization recovered 121 productive hours annually (~$9K value)</li>
+<li>Team retention: zero attrition, early intervention on two potential burnout cases</li>
+</ul>
+<p><strong>Body:</strong> A 250-word update in pure business language. &quot;Delivery reliability&quot; instead of &quot;sprint goal achievement.&quot; &quot;Resource constraint&quot; instead of &quot;impediment.&quot; &quot;Team output&quot; instead of &quot;velocity.&quot; &quot;Process optimization&quot; instead of &quot;ceremony improvement.&quot;</p>
+<p><strong>Forward-looking:</strong> &quot;Next quarter, I&#39;m focused on reducing our dependency on shared design resources and improving our delivery forecasting accuracy. I&#39;ll have Q1 results for you in April.&quot;</p>
+<p><strong>Attachment:</strong> &quot;One-page impact summary with before/after metrics, attached for your reference if useful for the finance conversation.&quot;</p>
+<blockquote><p><strong>Signals to Watch For</strong></p>
+<ul>
+<li>Overclaiming credit (the team delivered, not you -- you created conditions)</li>
+<li>Underclaiming to seem humble (false modesty helps no one, especially during headcount discussions)</li>
+<li>Using agile jargon with non-agile audiences (instant credibility loss)</li>
+<li>Treating impact measurement as a one-time event (make it quarterly)</li>
+<li>Measuring only lagging indicators of SM effectiveness (team self-sufficiency is the leading indicator)</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="when-this-doesn-t-work">When This Doesn't Work</h2>
+<ul>
+<li><strong>&quot;I haven&#39;t been tracking data.&quot;</strong> Start now. Even one quarter of before/after data is compelling. Use this module&#39;s frameworks to set up tracking for next quarter.</li>
+<li><strong>&quot;My impact is hard to quantify.&quot;</strong> Some of it is. Quantify what you can (time saved, resolution speed), estimate what you can&#39;t (attrition risk), and tell stories about the rest (coaching outcomes). The combination is more persuasive than any single approach.</li>
+<li><strong>&quot;My manager doesn&#39;t care about SM metrics.&quot;</strong> Then don&#39;t show SM metrics. Show business outcomes. If your manager cares about delivery timelines, show predictability improvements. If they care about cost, show the ROI calculation. Speak their language.</li>
+<li><strong>&quot;The team is mature -- they don&#39;t need me much.&quot;</strong> That IS your impact. &quot;When I started, the team needed me to facilitate every conversation. Now they self-organize 70% of the time. That&#39;s not evidence I&#39;m unnecessary -- it&#39;s evidence I&#39;ve done my job.&quot; Document the maturity journey.</li>
+<li><strong>&quot;I&#39;m afraid the numbers won&#39;t be impressive.&quot;</strong> Honest numbers are always more impressive than inflated ones. A modest but well-documented impact is infinitely more credible than a spectacular but unsupported claim.</li>
+</ul>
+<hr>
+<h2 id="module-complete">Module Complete!</h2>
+<p>You now know how to:</p>
+<ul>
+<li>✅ Map SM activities to business outcomes through value chains</li>
+<li>✅ Build evidence-based impact portfolios with before/after data</li>
+<li>✅ Answer &quot;Why do we need an SM?&quot; with data, not defensiveness</li>
+<li>✅ Calculate ROI of SM interventions conservatively and credibly</li>
+<li>✅ Design quarterly self-assessment frameworks with leading indicators</li>
+<li>✅ Communicate SM value in executive business language</li>
+</ul>
+<hr>
+<h2 id="next-steps">Next Steps</h2>
+<p>Continue to <strong>Module 4.4: Owning Your Delivery Metrics</strong> -- take the metrics you&#39;ve learned to build and communicate, and learn to <em>own</em> them: report them with integrity, coach others to move them, and grow your influence from your team to the whole engagement.</p>
+<hr>
+<h2 id="quick-reference">Quick Reference</h2>
+<h3 id="sm-value-chain">SM Value Chain</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Map SM activity → immediate effect → team behavior change → delivery impact → business outcome.
+Quantify each link. Note: correlation vs. causation honestly.
+Which 3 chains are most compelling to executives?</code></pre></div>
+<h3 id="impact-portfolio">Impact Portfolio</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Build 3-month before/after comparison.
+Sections: delivery metrics, team health, process improvements, qualitative wins.
+For each: data, SM contribution, honest attribution.
+Professional enough for performance review.</code></pre></div>
+<h3 id="why-do-we-need-an-sm-response">"Why Do We Need an SM?" Response</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Construct data-driven answer for [audience].
+60-second version (3 sentences, business impact).
+5-minute version (data-backed, specific examples).
+Leave-behind document (1 page, ROI, zero jargon).</code></pre></div>
+<h3 id="roi-calculation">ROI Calculation</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Calculate ROI of SM interventions over [period].
+Quantifiable value (time saved, resolution speed).
+Estimated value (predictability, risk reduction).
+State every assumption. Be conservative. Format for executives.</code></pre></div>
+<h3 id="quarterly-self-assessment">Quarterly Self-Assessment</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Evaluate SM effectiveness: delivery impact, team health,
+process improvement, stakeholder value, leading indicators of
+team self-sufficiency. Include honest gaps and growth plan.</code></pre></div>
+<h3 id="executive-update">Executive Update</h3>
+<div class="code-block-wrapper"><button class="copy-btn">Copy</button><pre><code class="language-">Write quarterly update for [executive name].
+Zero agile jargon. Business language only. Under 250 words.
+3-bullet summary + body + forward-looking statement.
+Data-backed, confident, not role-justifying.</code></pre></div>
+<hr>
+<p><strong>Your impact is now visible and measurable. Next, learn to <em>own</em> the delivery metrics themselves -- Module 4.4.</strong></p>
+
+    </div>
+    <div class="audio-player audio-reflection" data-src="audio/module-4.3-reflection.mp3">
+      <div class="audio-avatar" style="border-color:#7a6a5a"><img src="alice-avatar.svg" alt="Alice"></div>
+      <div class="audio-body">
+        <div class="audio-label">&#9670; REFLECT + ACT</div>
+        <div class="audio-controls">
+          <button class="audio-play-btn">&#9654;</button>
+          <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
+          <span class="audio-time">0:00</span>
+        </div>
+        <div class="audio-desc">Listen after reading &middot; ~1 min</div>
+      </div>
+    </div>
+    <div class="mark-complete-section">
+      <button class="mark-complete-btn" data-module="4.3">Mark as Complete</button>
+    </div>
+    <div class="nav-footer"><a href="module-4.2.html" class="nav-btn prev">&larr; 4.2 Predictive Intelligence &amp; Early Warning Systems</a><a href="course.html" class="nav-btn home">Home</a><a href="module-5.1.html" class="nav-btn next">5.1 The Many Hats — Role Fluency at Scale &rarr;</a></div><div class="keyboard-hint">&larr; &rarr; to navigate &middot; Esc for home</div>
+  
+    </div>
+  </div>
+  <footer class="site-footer">
+    COPILOT_FOR_AI-ENABLED_SCRUM_MASTERS &middot; V2.0 &middot; INTERNAL_TRAINING_MATERIAL
+  </footer>
+  <script>
+(function() {
+  // ─── Copy to Clipboard ───
+  document.querySelectorAll('.code-block-wrapper').forEach(function(wrapper) {
+    var btn = wrapper.querySelector('.copy-btn');
+    var pre = wrapper.querySelector('pre');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', function() {
+      var text = pre.textContent;
+      var pasteKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
+      var copiedMsg = 'Copied! ' + pasteKey + '+V to paste';
+      function showCopied() {
+        btn.textContent = copiedMsg;
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      }
+      navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+        // Fallback for file:// protocol
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied();
+      });
+    });
+  });
+
+  // ─── TOC Scroll Spy ───
+  var tocLinks = document.querySelectorAll('.toc-sidebar a');
+  if (tocLinks.length > 0) {
+    var headings = [];
+    tocLinks.forEach(function(link) {
+      var id = link.getAttribute('href');
+      if (id && id.startsWith('#')) {
+        var el = document.getElementById(id.slice(1));
+        if (el) headings.push({ el: el, link: link });
+      }
+    });
+    if (headings.length > 0) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(function(l) { l.classList.remove('active'); });
+            var match = headings.find(function(h) { return h.el === entry.target; });
+            if (match) match.link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -70% 0px' });
+      headings.forEach(function(h) { observer.observe(h.el); });
+    }
+  }
+
+  // ─── Reading Progress Bar ───
+  var progressBar = document.querySelector('.reading-progress');
+  if (progressBar) {
+    window.addEventListener('scroll', function() {
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(progress, 100) + '%';
+    });
+  }
+
+  // ─── Progress Tracking (localStorage) ───
+  var STORAGE_KEY = 'sm-course-progress';
+  function getProgress() {
+    try {
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return data.completedModules || [];
+    } catch(e) { return []; }
+  }
+  function saveProgress(modules) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ completedModules: modules }));
+    } catch(e) {}
+  }
+
+  // Mark Complete button
+  var markBtn = document.querySelector('.mark-complete-btn');
+  if (markBtn) {
+    var moduleId = markBtn.getAttribute('data-module');
+    var completed = getProgress();
+    if (completed.indexOf(moduleId) !== -1) {
+      markBtn.textContent = '\u2713 Completed';
+      markBtn.classList.add('completed');
+    }
+    markBtn.addEventListener('click', function() {
+      var list = getProgress();
+      if (list.indexOf(moduleId) === -1) {
+        list.push(moduleId);
+        saveProgress(list);
+        markBtn.textContent = '\u2713 Completed';
+        markBtn.classList.add('completed');
+      }
+    });
+  }
+
+  // Index page: show completion badges
+  document.querySelectorAll('.module-card').forEach(function(card) {
+    var mid = card.getAttribute('data-module');
+    if (mid && getProgress().indexOf(mid) !== -1) {
+      var badge = card.querySelector('.module-complete-badge');
+      if (badge) badge.style.display = 'inline';
+    }
+  });
+
+  // Index page: update progress stat
+  var progressStat = document.getElementById('progress-stat');
+  if (progressStat) {
+    var total = parseInt(progressStat.getAttribute('data-total') || '27');
+    var done = getProgress().length;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    progressStat.textContent = pct + '%';
+  }
+
+  // ─── Dark Mode ───
+  var darkBtn = document.querySelector('.dark-toggle');
+  if (darkBtn) {
+    var saved = localStorage.getItem('sm-course-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      darkBtn.textContent = '\u2600';
+    }
+    darkBtn.addEventListener('click', function() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('sm-course-theme', 'light');
+        darkBtn.textContent = '\u263E';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('sm-course-theme', 'dark');
+        darkBtn.textContent = '\u2600';
+      }
+    });
+  }
+
+  // ─── Keyboard Navigation ───
+  var prevLink = document.querySelector('.nav-btn.prev');
+  var nextLink = document.querySelector('.nav-btn.next');
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && prevLink) { prevLink.click(); }
+    else if (e.key === 'ArrowRight' && nextLink) { nextLink.click(); }
+    else if (e.key === 'Escape') {
+      var homeLink = document.querySelector('.header-brand');
+      if (homeLink) homeLink.click();
+    }
+  });
+
+  // ─── Audio Players ───
+  document.querySelectorAll('.audio-player').forEach(function(player) {
+    var src = player.getAttribute('data-src');
+    if (!src) return;
+    var btn = player.querySelector('.audio-play-btn');
+    var fill = player.querySelector('.audio-progress-fill');
+    var bar = player.querySelector('.audio-progress-bar');
+    var time = player.querySelector('.audio-time');
+    var audio = new Audio(src);
+    function fmt(s) {
+      var m = Math.floor(s / 60); var sec = Math.floor(s % 60);
+      return m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+    btn.addEventListener('click', function() {
+      if (audio.paused) { audio.play(); btn.textContent = '⏸'; }
+      else { audio.pause(); btn.textContent = '▶'; }
+    });
+    audio.addEventListener('timeupdate', function() {
+      if (!audio.duration) return;
+      fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+    });
+    audio.addEventListener('ended', function() { btn.textContent = '▶'; fill.style.width = '0%'; });
+    bar.addEventListener('click', function(e) {
+      if (!audio.duration) return;
+      audio.currentTime = (e.offsetX / bar.offsetWidth) * audio.duration;
+    });
+  });
+
+  // ─── Mobile Drawer ───
+  var menuBtn = document.querySelector('.mobile-menu-btn');
+  var overlay = document.querySelector('.mobile-drawer-overlay');
+  var drawer = document.querySelector('.mobile-drawer');
+  var closeBtn = document.querySelector('.mobile-drawer-close');
+  if (menuBtn && overlay && drawer) {
+    menuBtn.addEventListener('click', function() {
+      overlay.classList.add('open');
+      drawer.classList.add('open');
+    });
+    function closeDrawer() {
+      overlay.classList.remove('open');
+      drawer.classList.remove('open');
+    }
+    overlay.addEventListener('click', closeDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  }
+})();
+</script>
+  <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');</script>
+</body>
+</html>
